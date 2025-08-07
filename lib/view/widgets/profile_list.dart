@@ -30,7 +30,7 @@ class _ProfileListState extends State<ProfileList> {
     return InkWell(
       onTap: widget.onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 16.0),
+        padding: const EdgeInsets.symmetric(vertical: 13.0, horizontal: 16.0),
         child: Row(
           children: [
             // Leading Icon
