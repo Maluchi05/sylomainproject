@@ -1,0 +1,106 @@
+name: sylo
+description: "A new Flutter project."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  google_fonts: ^6.3.0
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class for iOS style icons.
+  cupertino_icons: ^1.0.8
+  bot_toast: ^4.0.4
+  flutter_svg: ^2.0.15
+  cached_network_image: ^3.4.1
+  flutter_riverpod: ^2.6.1
+  logger: ^2.5.0
+  dio: ^5.4.0
+  shared_preferences: ^2.1.2
+  intl: ^0.20.2
+  image_picker: ^1.1.2
+  flutter_screenutil: ^5.6.0
+  pin_code_fields: any
+  jwt_decode: ^0.3.1
+  url_launcher: ^6.2.5
+  persistent_bottom_nav_bar: ^6.2.1
+  step_progress_indicator: ^1.0.2
+  currency_text_input_formatter: ^2.1.10
+  rebirth: ^1.0.2
+  loading_indicator: ^3.1.0
+  printing: ^5.11.1
+  uuid: ^4.3.2
+  share_plus: ^11.0.0
+  shimmer: ^3.0.0
+  pdf_widget_wrapper: any
+  package_info_plus: ^8.0.0
+  go_router: ^15.1.2
+  flutter_secure_storage: ^9.2.2
+  location: ^8.0.0
+  geocoding: ^4.0.0
+  file_picker: ^10.2.0
+  curved_navigation_bar: ^1.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+
+  uses-material-design: true
+
+  #--------------- LOCAL ASSETS STARTS HERE ------------------#
+  assets:
+    - assets/
+    #- assets/animation/
+    - assets/images/
+    - assets/images/svgs/
+    - assets/images/pngs/
+    - assets/images/jpgs/
+    #- assets/json/
+  #--------------- LOCAL ASSETS ENDS HERE ------------------#
+
+
+  # An image asset can refer to one or more resolution-specific "variants", see
+  # https://flutter.dev/to/resolution-aware-images
+
+  # For details regarding adding assets from package dependencies, see
+  # https://flutter.dev/to/asset-from-package
+
+  # To add custom fonts to your application, add a fonts section here,
+  # in this "flutter" section. Each entry in this list should have a
+  # "family" key with the font family name, and a "fonts" key with a
+  # list giving the asset and other descriptors for the font. For
+  # example:
+  # fonts:
+  #   - family: Schyler
+  #     fonts:
+  #       - asset: fonts/Schyler-Regular.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+  fonts:
+    - family: Satoshi
+      fonts:
+        - asset: assets/fonts/satoshi/Satoshi-Black.otf
+        - asset: assets/fonts/satoshi/Satoshi-BlackItalic.otf
+        - asset: assets/fonts/satoshi/Satoshi-Bold.otf
+        - asset: assets/fonts/satoshi/Satoshi-BoldItalic.otf
+        - asset: assets/fonts/satoshi/Satoshi-Italic.otf
+        - asset: assets/fonts/satoshi/Satoshi-Light.otf
+        - asset: assets/fonts/satoshi/Satoshi-LightItalic.otf
+        - asset: assets/fonts/satoshi/Satoshi-Medium.otf
+        - asset: assets/fonts/satoshi/Satoshi-MediumItalic.otf
+        - asset: assets/fonts/satoshi/Satoshi-Regular.otf
+  #   - family: Trajan Pro
+  #     fonts:
+  #       - asset: fonts/TrajanPro.ttf
+  #       - asset: fonts/TrajanPro_Bold.ttf
+  #         weight: 700
+  #
+  # For details regarding fonts from package dependencies,
+  # see https://flutter.dev/to/font-from-package
