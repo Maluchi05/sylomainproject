@@ -41,7 +41,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               .then((value) => profileProvider.getAppVersion()),
           children: [
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              padding: EdgeInsets.symmetric(horizontal: 0.w),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
