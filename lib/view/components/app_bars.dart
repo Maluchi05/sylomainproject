@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:sylo/routing/app_routing.dart';
 import 'package:sylo/src/config.dart';
-import 'package:sylo/utils/navigators.dart';
 import 'package:sylo/view/components/custom_text.dart';
 import 'package:sylo/view/components/image_view.dart';
 
@@ -33,7 +33,7 @@ class AppBars {
                 if (callback != null) {
                   callback();
                 }
-                navigateBack(context);
+                navigateGoRouterBack(context);
               },
               child: Container(
                 height: 35.w,

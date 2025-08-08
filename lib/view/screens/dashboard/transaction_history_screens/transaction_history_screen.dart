@@ -2,7 +2,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sylo/config/app_colors.dart';
 
 import 'package:sylo/src/components.dart';
 import 'package:sylo/view/widgets/custom_tab_bar.dart';
@@ -56,18 +55,15 @@ class _TransactionHistoryScreenState extends ConsumerState<TransactionHistoryScr
               ),
 
               Expanded(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: const TabBarView(
-                    physics: NeverScrollableScrollPhysics(),
-                    children: [
-                      // Placeholder content for each tab
-                      TransactionListFilter( status: "all",),
-                      TransactionListFilter( status: "active",),
-                      TransactionListFilter( status: "completed",),
-                      TransactionListFilter( status: "pending",),
-                    ],
-                  ),
+                child: const TabBarView(
+                  physics: NeverScrollableScrollPhysics(),
+                  children: [
+                    // Placeholder content for each tab
+                    TransactionListFilter( status: "all",),
+                    TransactionListFilter( status: "active",),
+                    TransactionListFilter( status: "completed",),
+                    TransactionListFilter( status: "pending",),
+                  ],
                 ),
               ),
             ],

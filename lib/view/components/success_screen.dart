@@ -1,5 +1,4 @@
-import 'package:sylo/src/utils.dart';
-import 'package:sylo/view/screens/dashboard/home_screen/dashboard_screen.dart';
+import 'package:sylo/routing/app_routing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sylo/src/components.dart';
@@ -79,7 +78,7 @@ class _SuccessScreenState extends ConsumerState<SuccessScreen> {
                     DefaultButtonMain(
                       text: TTexts.closeText,
                       onPressed: () {
-                        navigateReplace(context, const DashBoardScreen());
+                        navigateGoRouterReplace(context, AppRouteNames.dashboardScreen);
                       },
                       // buttonState: ButtonState.disabled,
                     ),

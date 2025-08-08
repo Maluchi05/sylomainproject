@@ -555,17 +555,6 @@ class ProfileViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  void backBtnControl(
-    BuildContext context,
-  ) {
-    if (_currentListIndex > 0) {
-      _currentListIndex--;
-    } else {
-      navigateBack(context);
-    }
-    notifyListeners();
-  }
-
 
   String getInitials(String name) {
     List<String> nameParts = name.split(' ');

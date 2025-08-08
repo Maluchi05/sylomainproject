@@ -5,7 +5,6 @@ import 'package:sylo/config/app_images.dart';
 import 'package:sylo/routing/app_routing.dart';
 import 'package:sylo/src/components.dart';
 import 'package:sylo/utils/enums.dart';
-import 'package:sylo/view/components/image_view.dart';
 
 class UserProfileCard extends StatelessWidget {
   final String name;

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sylo/config/app_images.dart';
 import 'package:sylo/view/components/custom_text.dart';
-import 'package:sylo/view/components/image_view.dart';
 
 class BookingCard extends StatelessWidget {
   final String dateTime;

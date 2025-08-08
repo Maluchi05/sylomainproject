@@ -1,86 +1,18 @@
 import 'package:flutter/material.dart';
-//
-// class TransactionHistoryDetailsCard extends StatelessWidget {
-//   const TransactionHistoryDetailsCard({
-//     super.key,
-//     this.width,
-//     this.child,
-//   });
-//
-//   final double? width;
-//   final Widget? child;
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Padding(
-//       padding: EdgeInsets.only(top: 5.h),
-//       child: Container(
-//         height: 53.h,
-//         width: width,
-//         color: AppColors.kTransparent,
-//         child: Column(
-//           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//           crossAxisAlignment: CrossAxisAlignment.start,
-//           children: [
-//             child ?? const SizedBox.shrink(),
-//             SizedBox(
-//               height: 1.h,
-//               width: width,
-//               child: Divider(
-//                 color: AppColors.kDisabledButton,
-//                 thickness: 1.h,
-//               ),
-//             )
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }
-//
-//
-//
-//
-
-import 'package:flutter/material.dart';
-
+import 'package:sylo/model/response/transaction_history_response.dart';
+import 'package:sylo/utils/custom_print.dart';
 class TransactionHistoryDetailsCard extends StatelessWidget {
-  final String amount;
-  final String status;
-  final bool isCancelled;
-  final String escrowStatus;
-  final String contact;
-  final String createdDate;
-  final String bank;
-  final String account;
-  final String transactionId;
-  final String description;
-  final VoidCallback onViewWaybill;
-  final VoidCallback? onComplete;
-  final VoidCallback? onFund;
-  final VoidCallback onCancel;
+
+  final Transaction trxResponseModel;
 
   const TransactionHistoryDetailsCard({
     super.key,
-    required this.amount,
-    required this.status,
-    required this.isCancelled,
-    required this.escrowStatus,
-    required this.contact,
-    required this.createdDate,
-    required this.bank,
-    required this.account,
-    required this.transactionId,
-    required this.description,
-    required this.onViewWaybill,
-    this.onComplete,
-    this.onFund,
-    required this.onCancel,
+    required this.trxResponseModel,
   });
 
   Color getStatusColor() {
-    if (isCancelled) return Colors.red;
-    switch (status.toLowerCase()) {
+    if (trxResponseModel.status == "cancelled") return Colors.red;
+    switch (trxResponseModel.status.toString().toLowerCase()) {
       case 'pending':
         return Colors.amber;
       case 'completed':
@@ -90,8 +22,11 @@ class TransactionHistoryDetailsCard extends StatelessWidget {
     }
   }
 
+
+
   @override
   Widget build(BuildContext context) {
+    logger.w(trxResponseModel.toJson());
     return Card(
       color: const Color(0xFF1C1E24),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -121,7 +56,7 @@ class TransactionHistoryDetailsCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(4),
                   ),
                   child: Text(
-                    isCancelled ? "CANCELLED" : status.toUpperCase(),
+                    trxResponseModel.status.toString() == 'cancelled' ? "CANCELLED" : trxResponseModel.status.toString().toUpperCase(),
                     style: const TextStyle(color: Colors.white, fontSize: 12),
                   ),
                 ),
@@ -131,7 +66,7 @@ class TransactionHistoryDetailsCard extends StatelessWidget {
 
             // Amount
             Text(
-              "₦$amount",
+              "₦${trxResponseModel.paymentAmount }",
               style: const TextStyle(
                   color: Colors.lightBlueAccent,
                   fontSize: 20,
@@ -140,11 +75,11 @@ class TransactionHistoryDetailsCard extends StatelessWidget {
             const SizedBox(height: 10),
 
             // Escrow Info
-            infoRow("ESCROW STATUS", escrowStatus),
-            infoRow("Contact", contact),
-            infoRow("Created", createdDate),
-            infoRow("Bank", bank),
-            infoRow("Account", account),
+            infoRow("ESCROW STATUS", trxResponseModel.status.toString() ),
+            infoRow("Contact", trxResponseModel.status.toString() ),
+            infoRow("Created", trxResponseModel.status.toString() ),
+            infoRow("Bank",  trxResponseModel.status.toString() ),
+            infoRow("Account",  trxResponseModel.status.toString() ),
 
             const SizedBox(height: 8),
 
@@ -153,7 +88,7 @@ class TransactionHistoryDetailsCard extends StatelessWidget {
                 style: TextStyle(color: Colors.grey, fontSize: 12)),
             const SizedBox(height: 4),
             SelectableText(
-              transactionId,
+              trxResponseModel.id.toString() ,
               style: const TextStyle(color: Colors.white70, fontSize: 13),
             ),
 
@@ -164,7 +99,7 @@ class TransactionHistoryDetailsCard extends StatelessWidget {
                 style: TextStyle(color: Colors.grey, fontSize: 12)),
             const SizedBox(height: 4),
             TextField(
-              controller: TextEditingController(text: description),
+              controller: TextEditingController(text:  trxResponseModel.productDetails.toString() ),
               readOnly: true,
               style: const TextStyle(color: Colors.white),
               decoration: InputDecoration(
@@ -186,16 +121,16 @@ class TransactionHistoryDetailsCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 ElevatedButton(
-                  onPressed: onViewWaybill,
+                  onPressed: (){},
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.blue,
                   ),
                   child: const Text("📦 View Waybill"),
                 ),
-                if (!isCancelled) ...[
+                if (! (trxResponseModel.status.toString() == 'cancelled')) ...[
                   const SizedBox(height: 8),
                   ElevatedButton(
-                    onPressed: onComplete,
+                    onPressed: (){},
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.green,
                     ),
@@ -203,7 +138,7 @@ class TransactionHistoryDetailsCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   ElevatedButton(
-                    onPressed: onFund,
+                    onPressed: (){},
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.amber[700],
                     ),
@@ -211,7 +146,7 @@ class TransactionHistoryDetailsCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   ElevatedButton(
-                    onPressed: onCancel,
+                    onPressed: (){},
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.red,
                     ),

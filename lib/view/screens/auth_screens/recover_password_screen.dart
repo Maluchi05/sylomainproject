@@ -1,8 +1,8 @@
+import 'package:sylo/routing/app_routing.dart';
 import 'package:sylo/src/components.dart';
 import 'package:sylo/src/config.dart';
 import 'package:sylo/src/providers.dart';
 import 'package:sylo/src/utils.dart';
-import 'package:sylo/view/screens/auth_screens/login_screen.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -109,10 +109,7 @@ class _RecoverPasswordScreenState extends ConsumerState<RecoverPasswordScreen> {
                 decorationStyle: TextDecorationStyle.solid,
               ),
               recognizer: TapGestureRecognizer()
-                ..onTap = () => navigatePush(
-                      context,
-                      const LoginScreen(),
-                    ),
+                ..onTap = () => navigateGoRouterPush(context, AppRouteNames.loginScreen),
             ),
           ],
         ),

@@ -2,6 +2,8 @@ import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sylo/src/screens.dart';
+import 'package:sylo/view/components/transaction_history_details_card.dart';
+import 'package:sylo/view/screens/auth_screens/reset_password_screen.dart';
 
 
 
@@ -36,6 +38,11 @@ class AppRouting {
       ),
       GoRoute(
         path: AppRouteNames.resetPasswordScreen,
+        builder: (context, state) => const ResetPasswordScreen(),
+      ),
+
+      GoRoute(
+        path: AppRouteNames.recoverPasswordScreen,
         builder: (context, state) => const RecoverPasswordScreen(),
       ),
       // GoRoute(
@@ -95,11 +102,15 @@ class AppRouting {
         },
       ),
 
-      //Profile
-      // GoRoute(
-      //   path: AppRouteNames.setUpProfileScreen,
-      //   builder: (context, state) => const SetUpProfileScreen(),
-      // ),
+
+      GoRoute(
+        path: AppRouteNames.trxDetailsScreen,
+        builder: (context, state) {
+          final extra = state.extra as Map<dynamic, dynamic>?;
+          final trxResponseModel = extra?['trxResponseModel'];
+          return TransactionHistoryDetailsCard(trxResponseModel: trxResponseModel);
+        },
+      ),
 
       GoRoute(
         path: AppRouteNames.kycSetUpScreen,
@@ -146,6 +157,7 @@ class AppRouteNames {
   static const String loginScreen = '/login-screen';
   static const String registrationScreen = '/registration-screen';
   static const String resetPasswordScreen = '/reset-password-screen';
+  static const String recoverPasswordScreen = '/recover-password-screen';
   // static const String createNewPasswordScreen = '/create-new-password-screen';
   static const String verifyEmailOtpScreen = '/verify-email-otp-screen';
   static const String kycSetUpScreen = '/kyc-setup-screen';
@@ -160,7 +172,7 @@ class AppRouteNames {
   static const String userDetailsScreen = '/user-profile-screen';
   static const String customerSupportScreen = '/customer-support-screen';
   static const String termsAndConditions = '/ terms-and-conditions';
-  static const String kycVerificationScreen = '/Kyc_Verification_Screen';
+  static const String trxDetailsScreen = '/trx_details_screen';
   static const String kycSelfieVerification = '/kyc_selfie_verification';
   static const String referralScreen = '/referral_screen';
   static const String numberofInvites = '/number_of_invites';

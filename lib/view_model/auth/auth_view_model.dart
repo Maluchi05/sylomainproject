@@ -14,8 +14,6 @@ import 'package:sylo/src/models.dart';
 import 'package:sylo/src/repository.dart';
 import 'package:sylo/src/utils.dart';
 import 'package:sylo/view/components/custom_alerts.dart';
-import 'package:sylo/view/screens/auth_screens/otp_verification_screen.dart';
-import 'package:sylo/view/screens/auth_screens/reset_password_screen.dart';
 
 
 final authViewModel = ChangeNotifierProvider.autoDispose((ref) => AuthViewModel());
@@ -290,15 +288,15 @@ class AuthViewModel extends ChangeNotifier {
 
             DummyData.emailAddress = _forgotPwdEmailController.text.toString();
             notifyListeners();
-            navigatePush(
-                context,
-              OtpVerificationScreen(
-                title: TTexts.otpVerificationText,
-                subTitle: TTexts.sixDigitOtpText,
-                isForgotPassword: true,
-                email: _forgotPwdEmailController.text.toString(),
-                pwd: '',
-              ));
+            // navigatePush(
+            //     context,
+            //   OtpVerificationScreen(
+            //     title: TTexts.otpVerificationText,
+            //     subTitle: TTexts.sixDigitOtpText,
+            //     isForgotPassword: true,
+            //     email: _forgotPwdEmailController.text.toString(),
+            //     pwd: '',
+            //   ));
 
 
             // await navigateReplace(context, const DashboardScreen());
@@ -458,7 +456,7 @@ class AuthViewModel extends ChangeNotifier {
       required String pwd,
       bool isForgotPassword = false}) async {
     if (isForgotPassword) {
-      navigatePush(context, const ResetPasswordScreen());
+      navigateGoRouterPush(context, AppRouteNames.resetPasswordScreen);
     } else {
       try {
         _buttonVerifyState = CustomButtonState(

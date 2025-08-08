@@ -3,7 +3,6 @@ import 'package:sylo/src/components.dart';
 import 'package:sylo/src/config.dart';
 import 'package:sylo/src/providers.dart';
 import 'package:sylo/src/utils.dart';
-import 'package:sylo/view/screens/auth_screens/recover_password_screen.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -77,7 +76,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   alignment: Alignment.bottomLeft,
                   child: GestureDetector(
                     onTap: () {
-                      navigatePush(context, const RecoverPasswordScreen());
+                      navigateGoRouterPush(context, AppRouteNames.recoverPasswordScreen);
                     },
                     child: forgotPassword()
                   ),

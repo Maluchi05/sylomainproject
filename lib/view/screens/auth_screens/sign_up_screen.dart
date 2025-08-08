@@ -3,7 +3,6 @@ import 'package:sylo/src/components.dart';
 import 'package:sylo/src/config.dart';
 import 'package:sylo/src/providers.dart';
 import 'package:sylo/src/utils.dart';
-import 'package:sylo/view/screens/auth_screens/login_screen.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -210,26 +209,5 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
 
   }
 
-  pageHeader() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        ImageView.svg(
-          AppImagesSvgs.logoPurple,
-          width: 40.w,
-          height: 40.h,
-        ),
-        DefaultButtonMain(
-          width: 90.w,
-          height: 45.h,
-          text: TTexts.login,
-          color: AppColors.kGrey,
-          textColor: AppColors.kTextBlack,
-          onPressed: () {
-            navigatePush(context, const LoginScreen());
-          },
-        )
-      ],
-    );
-  }
+
 }

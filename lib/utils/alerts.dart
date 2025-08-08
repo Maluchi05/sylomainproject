@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sylo/model/local/dummy_data.dart';
+import 'package:sylo/routing/app_routing.dart';
 import 'package:sylo/src/components.dart';
 import 'package:sylo/src/config.dart';
 import 'package:sylo/src/utils.dart';
@@ -113,7 +114,7 @@ Future<void> displayDeleteConfirmationMessageAlert(
                     ),
                     // buttonConfirmation(
                     //     onPressed: () {
-                    //       navigateBack(context);
+                    //       navigateGoRouterBack(context);
                     //       navigatePush(context, EditAccountDetailsScreen());
                     //     },
                     //     text: continueText),
@@ -130,12 +131,12 @@ Future<void> displayDeleteConfirmationMessageAlert(
                       textColor: theme.colorScheme.primary,
                       height: 48.h,
                       onPressed: () {
-                        navigateBack(context);
+                        navigateGoRouterBack(context);
                       },
                     ),
                     // buttonConfirmation(
                     //     onPressed: () {
-                    //       navigateBack(context);
+                    //       navigateGoRouterBack(context);
                     //     },
                     //     text: back,
                     //     gradient: AppColors.white900Gradient,
@@ -249,7 +250,7 @@ Future<void> displayDeleteUserProfileConfirmationMessageAlert(
                     ),
                     // buttonConfirmation(
                     //     onPressed: () {
-                    //       navigateBack(context);
+                    //       navigateGoRouterBack(context);
                     //       navigatePush(context, EditAccountDetailsScreen());
                     //     },
                     //     text: continueText),
@@ -266,12 +267,12 @@ Future<void> displayDeleteUserProfileConfirmationMessageAlert(
                       textColor: theme.colorScheme.primary,
                       // height: 48.h,
                       onPressed: () {
-                        navigateBack(context);
+                        navigateGoRouterBack(context);
                       },
                     ),
                     // buttonConfirmation(
                     //     onPressed: () {
-                    //       navigateBack(context);
+                    //       navigateGoRouterBack(context);
                     //     },
                     //     text: back,
                     //     gradient: AppColors.white900Gradient,
@@ -353,7 +354,7 @@ Future<void> displayValidatePasswordAlert(BuildContext context,
                   textColor: theme.colorScheme.primary,
                   // height: 48.h,
                   onPressed: () {
-                    navigateBack(context);
+                    navigateGoRouterBack(context);
 
                   },
                 ),
@@ -571,7 +572,7 @@ Future<dynamic> displayLogoutDialog(BuildContext context,{
                   borderRadius: 38.r,
                   height: 48.h,
                   onPressed: () {
-                    navigateBack(context);
+                    navigateGoRouterBack(context);
                   },
                 ),
               ),
@@ -653,12 +654,12 @@ Future<void> displayRestrictionMessageAlert(
                       textColor: theme.colorScheme.primary,
                       height: 48.h,
                       onPressed: () {
-                        navigateBack(context);
+                        navigateGoRouterBack(context);
                       },
                     ),
                     // buttonConfirmation(
                     //     onPressed: () {
-                    //       navigateBack(context);
+                    //       navigateGoRouterBack(context);
                     //     },
                     //     text: back,
                     //     gradient: AppColors.white900Gradient,
@@ -745,7 +746,7 @@ Future<void> displaySwitchConfirmationMessageAlert(
                     ),
                     // buttonConfirmation(
                     //     onPressed: () {
-                    //       navigateBack(context);
+                    //       navigateGoRouterBack(context);
                     //       navigatePush(context, EditAccountDetailsScreen());
                     //     },
                     //     text: continueText),
@@ -762,12 +763,12 @@ Future<void> displaySwitchConfirmationMessageAlert(
                       textColor: theme.colorScheme.primary,
                       height: 48.h,
                       onPressed: () {
-                        navigateBack(context);
+                        navigateGoRouterBack(context);
                       },
                     ),
                     // buttonConfirmation(
                     //     onPressed: () {
-                    //       navigateBack(context);
+                    //       navigateGoRouterBack(context);
                     //     },
                     //     text: back,
                     //     gradient: AppColors.white900Gradient,

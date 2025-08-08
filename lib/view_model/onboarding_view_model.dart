@@ -1,6 +1,5 @@
 import 'package:go_router/go_router.dart';
 import 'package:sylo/routing/app_routing.dart';
-import 'package:sylo/view/screens/auth_screens/login_screen.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import 'package:flutter/material.dart';
@@ -63,7 +62,7 @@ class OnboardingViewModel extends ChangeNotifier {
                   await sharedPreferences.remove('accessToken');
                   navigateGoRouterReplace(context, AppRouteNames.loginScreen);
 
-                  navigateReplace(context, const LoginScreen());
+                  navigateGoRouterReplace(context, AppRouteNames.loginScreen);
                   notifyListeners();
                 }
               });

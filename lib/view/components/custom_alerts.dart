@@ -1,7 +1,6 @@
+import 'package:sylo/routing/app_routing.dart';
 import 'package:sylo/src/components.dart';
 import 'package:sylo/src/config.dart';
-import 'package:sylo/src/utils.dart';
-import 'package:sylo/view/screens/auth_screens/login_screen.dart';
 
 import 'package:flutter/material.dart';
 import 'package:loading_indicator/loading_indicator.dart';
@@ -299,8 +298,8 @@ class CustomAlerts {
                     borderRadius: 12.r,
                     height: 48.h,
                     onPressed: () {
-                      navigateBack(context);
-                      navigatePush(context, const LoginScreen());
+                      navigateGoRouterBack(context);
+                      navigateGoRouterPush(context, AppRouteNames.loginScreen);
                     },
                   ),
                 ),
@@ -350,7 +349,7 @@ class CustomAlerts {
                             ),
                             GestureDetector(
                                 onTap: () {
-                                  navigateBack(context);
+                                  navigateGoRouterBack(context);
                                 },
                                 child: TextView(
                                   text: TTexts.closeText,
@@ -375,100 +374,100 @@ class CustomAlerts {
         });
   }
 
-  void displayTransactionDetailsModalSheet(context,
-      {required String dateTime,
-      required String transactionType,
-      required String transactionForm,
-      required String transactionId,
-      required String status,
-      required String balance,
-      required int index,
-      required String amount
-      }) {
-    showModalBottomSheet(
-        context: context,
-        isScrollControlled: true,
-        backgroundColor: Colors.white,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(16.r), topRight: Radius.circular(16.r)),
-        ),
-        builder: (BuildContext context) {
-          return StatefulBuilder(
-            builder: (BuildContext context, StateSetter setState) {
-              return SizedBox(
-                width: double.infinity,
-                // height: 500.h,
-                child: Padding(
-                  padding: EdgeInsets.only(
-                      left: 24.0.w,
-                      right: 18.w,
-                      top: 18.h,
-                      bottom: MediaQuery.of(context).viewInsets.bottom),
-                  child: SingleChildScrollView(
-                    child: Column(
-                      // mainAxisSize: MainAxisSize.min,
-                      // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(
-                          height: 10.h,
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            TextView(
-                              text: TTexts.transactionsDetailsText,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 18.spMin,
-                            ),
-                            GestureDetector(
-                                onTap: () {
-                                  navigateBack(context);
-                                },
-                                child: TextView(
-                                  text: TTexts.closeText,
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 12.sp,
-                                )),
-                            // InkWell(
-                            //   onTap: () {
-                            //     navigateBack(context);
-                            //   },
-                            //   child: Container(
-                            //       padding: EdgeInsets.all(3.w),
-                            //       decoration: BoxDecoration(
-                            //           color: Colors.black,
-                            //           borderRadius: BorderRadius.circular(5.r)),
-                            //       child: Icon(
-                            //         Icons.close,
-                            //         color: Colors.white,
-                            //         size: 16.r,
-                            //       )),
-                            // )
-                            // GestureDetector(
-                            //     onTap: () {
-                            //       navigateBack(context);
-                            //     },
-                            //     child: TextView(
-                            //       text: closeText,
-                            //       fontWeight: FontWeight.w500,
-                            //       fontSize: 12.sp,
-                            //     )),
-                          ],
-                        ),
-                        SizedBox(
-                          height: 16.h,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              );
-            },
-          );
-        });
-  }
+  // void displayTransactionDetailsModalSheet(context,
+  //     {required String dateTime,
+  //     required String transactionType,
+  //     required String transactionForm,
+  //     required String transactionId,
+  //     required String status,
+  //     required String balance,
+  //     required int index,
+  //     required String amount
+  //     }) {
+  //   showModalBottomSheet(
+  //       context: context,
+  //       isScrollControlled: true,
+  //       backgroundColor: Colors.white,
+  //       shape: RoundedRectangleBorder(
+  //         borderRadius: BorderRadius.only(
+  //             topLeft: Radius.circular(16.r), topRight: Radius.circular(16.r)),
+  //       ),
+  //       builder: (BuildContext context) {
+  //         return StatefulBuilder(
+  //           builder: (BuildContext context, StateSetter setState) {
+  //             return SizedBox(
+  //               width: double.infinity,
+  //               // height: 500.h,
+  //               child: Padding(
+  //                 padding: EdgeInsets.only(
+  //                     left: 24.0.w,
+  //                     right: 18.w,
+  //                     top: 18.h,
+  //                     bottom: MediaQuery.of(context).viewInsets.bottom),
+  //                 child: SingleChildScrollView(
+  //                   child: Column(
+  //                     // mainAxisSize: MainAxisSize.min,
+  //                     // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //                     crossAxisAlignment: CrossAxisAlignment.start,
+  //                     children: [
+  //                       SizedBox(
+  //                         height: 10.h,
+  //                       ),
+  //                       Row(
+  //                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //                         children: [
+  //                           TextView(
+  //                             text: TTexts.transactionsDetailsText,
+  //                             fontWeight: FontWeight.w600,
+  //                             fontSize: 18.spMin,
+  //                           ),
+  //                           GestureDetector(
+  //                               onTap: () {
+  //                                 navigateGoRouterBack(context);
+  //                               },
+  //                               child: TextView(
+  //                                 text: TTexts.closeText,
+  //                                 fontWeight: FontWeight.w500,
+  //                                 fontSize: 12.sp,
+  //                               )),
+  //                           // InkWell(
+  //                           //   onTap: () {
+  //                           //     navigateGoRouterBack(context);
+  //                           //   },
+  //                           //   child: Container(
+  //                           //       padding: EdgeInsets.all(3.w),
+  //                           //       decoration: BoxDecoration(
+  //                           //           color: Colors.black,
+  //                           //           borderRadius: BorderRadius.circular(5.r)),
+  //                           //       child: Icon(
+  //                           //         Icons.close,
+  //                           //         color: Colors.white,
+  //                           //         size: 16.r,
+  //                           //       )),
+  //                           // )
+  //                           // GestureDetector(
+  //                           //     onTap: () {
+  //                           //       navigateGoRouterBack(context);
+  //                           //     },
+  //                           //     child: TextView(
+  //                           //       text: closeText,
+  //                           //       fontWeight: FontWeight.w500,
+  //                           //       fontSize: 12.sp,
+  //                           //     )),
+  //                         ],
+  //                       ),
+  //                       SizedBox(
+  //                         height: 16.h,
+  //                       ),
+  //                     ],
+  //                   ),
+  //                 ),
+  //               ),
+  //             );
+  //           },
+  //         );
+  //       });
+  // }
 
   Future<void> displaySuccessDialog(
     BuildContext context, {
@@ -703,7 +702,7 @@ class CustomAlerts {
   //
   // void _onPincodeEntered(String pin, BuildContext context ) {
   //   print('Pincode entered: $pin');
-  //   navigateBack(context);
+  //   navigateGoRouterBack(context);
   //   navigatePush(context, WithdrawalSuccessScreen());
   // }
   //

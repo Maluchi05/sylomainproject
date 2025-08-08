@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:sylo/routing/app_routing.dart';
 import 'package:sylo/src/components.dart';
 import 'package:sylo/src/config.dart';
-import 'package:sylo/src/utils.dart';
 
 
 import 'animated_bottom_sheet.dart';
@@ -122,7 +122,7 @@ class _LogoutOptionState extends State<LogoutOption> {
               textColor: AppColors.kTextBlack,
               width: 188.w,
               onPressed: (){
-                navigateBack(context);
+                navigateGoRouterBack(context);
               },
             
             ),

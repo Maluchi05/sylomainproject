@@ -352,7 +352,7 @@ class ApiService extends ApiConstants with RetryFunc {
     // bool showSuccessToast =false,
   }) async {
     logger.i('Making request to $uri');
-    logger.i(data.fields);
+    logger.i(data.files);
     final options = Options(headers: headers, responseType: ResponseType.plain);
     try {
       final response = await dio.post(
