@@ -6,6 +6,7 @@ import 'package:sylo/src/providers.dart';
 import 'package:sylo/src/screens.dart';
 import 'package:sylo/utils/alerts.dart';
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
+import 'package:sylo/view/screens/dashboard/transaction_screen/create_transaction_screen.dart';
 
 
 class DashBoardScreen extends ConsumerStatefulWidget {
@@ -19,7 +20,7 @@ class DashBoardScreen extends ConsumerStatefulWidget {
 class _DashBoardScreenState extends ConsumerState<DashBoardScreen> {
   List<Widget> dashboardPages = [
     const HomeScreen(),
-    const WalletScreen(),
+    const CreateTransactionScreen(),
     const JoinTransactionScreen(),
     const TransactionHistoryScreen(status: "All"),
     const ProfileScreen(),

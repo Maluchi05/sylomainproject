@@ -32,7 +32,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     height: 50.h,
                     width: 50.w,
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(100),
+                      shape: BoxShape.circle,
                       color: AppColors.kBackgroundDark,
                       image: const DecorationImage(
                         image: AssetImage(AppImagesPngs.profilePic),

@@ -22,6 +22,7 @@ class TrxViewModel extends ChangeNotifier {
   bool isLoadingWeighBillTransaction = false;
   bool isLoadingTransactionUpdate = false;
   bool isLoadingTransactionUpdat = false;
+  //bool isCreatingTransaction = false;
 
   String transactionPageKey = '';
   TransactionHistoryResponse? transactionListModel;
@@ -103,6 +104,37 @@ class TrxViewModel extends ChangeNotifier {
         ..e(s);
     }
   }
+
+
+//Im not good at riverpod so I used AI here
+
+ /* Future<void> createTransaction(BuildContext context, String role) async {
+    isCreatingTransaction = true;
+    notifyListeners();
+
+    try {
+      final response = await transactionService.createTransaction(role: role);
+      if (response != null) {
+        final decoded = jsonDecode(response);
+        if (decoded['success'] == true) {
+          showToast(msg: "Transaction created successfully!", isError: false);
+        }
+      }
+    } catch (e, s) {
+      logger..i("Error creating transaction")..e(s);
+      showToast(msg: "Something went wrong", isError: true);
+    } finally {
+      isCreatingTransaction = false;
+      notifyListeners();
+
+
+    }
+  }
+*/
+
+
+
+
 
   Future <void> joinATransaction(context, String transactionId) async {
     isLoadingTransactions = true;
