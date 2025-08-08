@@ -14,7 +14,7 @@ export 'package:sylo/view/screens/dashboard/profile_screens/user_details_screen/
 export 'package:sylo/view/screens/dashboard/home_screen/search_screen.dart';
 export 'package:sylo/view/screens/dashboard/profile_screens/wallet_screens/wallet_screen.dart';
 export 'package:sylo/view/screens/onboarding/onboarding_screen.dart';
-export 'package:sylo/view/screens/dashboard/bookings_screen/bookings_screen.dart';
+export 'package:sylo/view/screens/dashboard/transaction_screen/join_transaction_screen.dart';
 export 'package:sylo/view/screens/dashboard/home_screen/home_screen.dart';
 export 'package:sylo/view/screens/dashboard/transaction_history_screens/transaction_history_screen.dart';
 

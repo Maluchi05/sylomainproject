@@ -29,6 +29,29 @@ class TransactionBackend extends ApiService {
     );
   }
 
+
+  Future<dynamic> submitWeighBill({
+    required String transactionId,
+    required String item,
+    required String price,
+    required String shippingAddress,
+    required String trackingNumber,
+    required String deliveryDate,
+  }) async {
+    return postMth(
+      createTransactionUri,
+      headers: apiHeaderWithToken(),
+      body: {
+        "transactionId": transactionId,
+        "item": item,
+        "price": price,
+        "shippingAddress": shippingAddress,
+        "trackingNumber": trackingNumber,
+        "deliveryDate": deliveryDate
+      },
+    );
+  }
+
   Future<dynamic> fetchAllUserTransaction() async {
     return getMth(fetchAllUserTransactionUri, headers: apiHeaderWithToken());
   }
@@ -39,6 +62,27 @@ class TransactionBackend extends ApiService {
         headers: apiHeaderWithToken());
   }
 
+  Future<dynamic> completeTransaction(
+      {required String transactionId}) async {
+    return postMth(
+        completeTransactionUri,
+        headers: apiHeaderWithToken(),
+      body: {
+      "transactionId": transactionId,
+    },);
+  }
+
+  Future<dynamic> updatePaymentAmount({
+    required String transactionId,
+    required String paymentAmount,
+      }) async {
+    return putMth(updatePaymentAmountUri(transactionId: transactionId),
+        headers: apiHeaderWithToken(),
+      body: {
+        "paymentAmount": paymentAmount,
+      },);
+  }
+
 
   Future<dynamic> joinTransaction({required String transactionId}) async {
     return postMth(joinTransactionUri,
@@ -46,17 +90,19 @@ class TransactionBackend extends ApiService {
         body: {"id": transactionId});
   }
 
-  Future<dynamic> acceptAndUpdateTransaction({required String transactionId}) async {
+  Future<dynamic> acceptAndUpdateTransaction({
+    required String transactionId,
+    required String description,
+    required String price,
+  }) async {
     return postMth(acceptAndUpdateTransactionUri,
         headers: apiHeaderWithToken(),
-        body: {"id": transactionId});
+        body: {
+          "id": transactionId,
+          "description": description,
+          "price": price
+        });
   }
-  Future<dynamic> updateTransactionPayment({required String transactionId}) async {
-    return postMth(updateTransactionPaymentUri,
-        headers: apiHeaderWithToken(),
-        body: {"id": transactionId});
-  }
-
   Future<dynamic> rejectTransaction({required String transactionId}) async {
     return postMth(rejectTransactionUri,
         headers: apiHeaderWithToken(),

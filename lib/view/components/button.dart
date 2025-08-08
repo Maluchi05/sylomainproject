@@ -11,6 +11,7 @@ class DefaultButtonMain extends StatelessWidget {
       this.onPressed,
       this.text,
       this.color = AppColors.kPrimary1,
+      this.loaderColor = AppColors.kWhite,
       this.textColor,
       this.borderRadius,
       this.width,
@@ -32,6 +33,7 @@ class DefaultButtonMain extends StatelessWidget {
   final double? fontSize;
   final FontWeight? fontWeight;
   final Color? borderColor;
+  final Color? loaderColor;
   final ButtonState buttonState;
   final String? fontFamily;
 
@@ -83,10 +85,10 @@ class DefaultButtonMain extends StatelessWidget {
             child: (buttonState == ButtonState.loading)
                 ? SizedBox.square(
                     dimension: 35.r,
-                    child: const Padding(
+                    child: Padding(
                       padding: EdgeInsets.all(4.0),
                       child: CircularProgressIndicator(
-                        color: AppColors.kWhite,
+                        color: loaderColor ?? AppColors.kWhite,
                       ),
                     ),
                   )

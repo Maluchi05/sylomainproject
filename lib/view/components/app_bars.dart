@@ -52,7 +52,7 @@ class AppBars {
       title: text != null
           ? TextView(
               text: text,
-              fontSize: textSize == null ? 16.sp : textSize.sp,
+              fontSize: textSize == null ? 22.sp : textSize.sp,
               fontFamily: TTexts.satoshiFont,
               fontWeight: FontWeight.w600,
             )

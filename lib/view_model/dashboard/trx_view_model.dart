@@ -9,12 +9,19 @@ import 'package:sylo/repository/backend/transaction_backend.dart';
 
 import 'package:sylo/src/utils.dart';
 
+import '../../src/screens.dart';
+
 final trxViewModel =
     ChangeNotifierProvider((ref) => TrxViewModel());
 
 class TrxViewModel extends ChangeNotifier {
 
   bool isLoadingTransactions = false;
+  bool isLoadingCancelTransaction = false;
+  bool isLoadingConfirmTransaction = false;
+  bool isLoadingWeighBillTransaction = false;
+  bool isLoadingTransactionUpdate = false;
+  bool isLoadingTransactionUpdat = false;
 
   String transactionPageKey = '';
   TransactionHistoryResponse? transactionListModel;
@@ -61,6 +68,313 @@ class TrxViewModel extends ChangeNotifier {
     }
     return transactionList;
   }
+
+  Future <void> cancelATransaction(String transactionId) async {
+    isLoadingCancelTransaction = true;
+    notifyListeners();
+
+    try {
+      await transactionService
+          .cancelTransaction(transactionId: transactionId)
+          .then((value) async {
+        if (value != null) {
+          final decodedResponse = jsonDecode(value.toString());
+          if (decodedResponse['success'].toString() == 'true') {
+            // _kycResponseModel = KycResponseModel.fromJson(decodedResponse);
+            showToast(msg: decodedResponse['status'].toString() , isError: false);
+            notifyListeners();
+
+          }
+        }
+      }).whenComplete(() {
+        isLoadingCancelTransaction = false;
+        notifyListeners();
+
+      });
+    } catch (e, s) {
+      isLoadingCancelTransaction = false;
+      notifyListeners();
+      // showToast(
+      //   msg: TTexts.somethingWentWrong,
+      //   isError: true,
+      // );
+      logger
+        ..i(TTexts.checkErrorLogs)
+        ..e(s);
+    }
+  }
+
+  Future <void> joinATransaction(context, String transactionId) async {
+    isLoadingTransactions = true;
+    notifyListeners();
+
+    try {
+      await transactionService
+          .joinTransaction(transactionId: transactionId)
+          .then((value) async {
+        if (value != null) {
+          final decodedResponse = jsonDecode(value.toString());
+          if (decodedResponse['success'].toString() == 'true') {
+            // _kycResponseModel = KycResponseModel.fromJson(decodedResponse);
+            showToast(msg: decodedResponse['status'].toString() , isError: false);
+            notifyListeners();
+
+            TransactionHistoryScreenState().
+            showTransactionPreviewDialog(context, creator: '', description: '', price: 00, transactionId: '');
+
+          }
+        }
+      }).whenComplete(() {
+        isLoadingTransactions = false;
+        notifyListeners();
+
+      });
+    } catch (e, s) {
+      isLoadingTransactions = false;
+      notifyListeners();
+      // showToast(
+      //   msg: TTexts.somethingWentWrong,
+      //   isError: true,
+      // );
+      logger
+        ..i(TTexts.checkErrorLogs)
+        ..e(s);
+    }
+  }
+
+
+
+  Future <void> completeATransaction(String transactionId) async {
+    isLoadingConfirmTransaction = true;
+    notifyListeners();
+
+    try {
+      await transactionService
+          .completeTransaction(transactionId: transactionId)
+          .then((value) async {
+        if (value != null) {
+          final decodedResponse = jsonDecode(value.toString());
+          if (decodedResponse['success'].toString() == 'true') {
+            // _kycResponseModel = KycResponseModel.fromJson(decodedResponse);
+            showToast(msg: decodedResponse['status'].toString() , isError: false);
+            notifyListeners();
+
+          }
+        }
+      }).whenComplete(() {
+        isLoadingConfirmTransaction = false;
+        notifyListeners();
+
+      });
+    } catch (e, s) {
+      isLoadingConfirmTransaction = false;
+      notifyListeners();
+      // showToast(
+      //   msg: TTexts.somethingWentWrong,
+      //   isError: true,
+      // );
+      logger
+        ..i(TTexts.checkErrorLogs)
+        ..e(s);
+    }
+  }
+
+  Future <void> updateAPaymentAmount(String transactionId, paymentAmount) async {
+    isLoadingTransactions = true;
+    notifyListeners();
+
+    try {
+      await transactionService
+          .updatePaymentAmount(transactionId: transactionId,paymentAmount:  paymentAmount )
+          .then((value) async {
+        if (value != null) {
+          final decodedResponse = jsonDecode(value.toString());
+          if (decodedResponse['success'].toString() == 'true') {
+            // _kycResponseModel = KycResponseModel.fromJson(decodedResponse);
+            showToast(msg: decodedResponse['status'].toString() , isError: false);
+            notifyListeners();
+
+          }
+        }
+      }).whenComplete(() {
+        isLoadingTransactions = false;
+        notifyListeners();
+
+      });
+    } catch (e, s) {
+      isLoadingTransactions = false;
+      notifyListeners();
+      // showToast(
+      //   msg: TTexts.somethingWentWrong,
+      //   isError: true,
+      // );
+      logger
+        ..i(TTexts.checkErrorLogs)
+        ..e(s);
+    }
+  }
+
+
+
+  Future <void> rejectATransaction(String transactionId) async {
+    isLoadingTransactions = true;
+    notifyListeners();
+
+    try {
+      await transactionService
+          .rejectTransaction(transactionId: transactionId)
+          .then((value) async {
+        if (value != null) {
+          final decodedResponse = jsonDecode(value.toString());
+          if (decodedResponse['success'].toString() == 'true') {
+            // _kycResponseModel = KycResponseModel.fromJson(decodedResponse);
+            showToast(msg: decodedResponse['status'].toString() , isError: false);
+            notifyListeners();
+
+          }
+        }
+      }).whenComplete(() {
+        isLoadingTransactions = false;
+        notifyListeners();
+
+      });
+    } catch (e, s) {
+      isLoadingTransactions = false;
+      notifyListeners();
+      // showToast(
+      //   msg: TTexts.somethingWentWrong,
+      //   isError: true,
+      // );
+      logger
+        ..i(TTexts.checkErrorLogs)
+        ..e(s);
+    }
+  }
+
+
+  Future <void> updateATrxPaymentAmount({
+    required String transactionId,
+    required String paymentAmount
+}) async {
+    isLoadingTransactionUpdate = true;
+    notifyListeners();
+
+    try {
+      await transactionService
+          .updatePaymentAmount(transactionId: transactionId, paymentAmount: paymentAmount)
+          .then((value) async {
+        if (value != null) {
+          final decodedResponse = jsonDecode(value.toString());
+          if (decodedResponse['success'].toString() == 'true') {
+            // _kycResponseModel = KycResponseModel.fromJson(decodedResponse);
+            showToast(msg: decodedResponse['status'].toString() , isError: false);
+            notifyListeners();
+
+          }
+        }
+      }).whenComplete(() {
+        isLoadingTransactionUpdate = false;
+        notifyListeners();
+
+      });
+    } catch (e, s) {
+      isLoadingTransactionUpdate = false;
+      notifyListeners();
+      // showToast(
+      //   msg: TTexts.somethingWentWrong,
+      //   isError: true,
+      // );
+      logger
+        ..i(TTexts.checkErrorLogs)
+        ..e(s);
+    }
+  }
+
+
+  Future <void> acceptAndUpdateATransaction({required String transactionId,
+    required String description,
+    required String price,}) async {
+    isLoadingTransactionUpdate = true;
+    notifyListeners();
+
+    try {
+      await transactionService
+          .acceptAndUpdateTransaction(transactionId: transactionId, description: description, price: price)
+          .then((value) async {
+        if (value != null) {
+          final decodedResponse = jsonDecode(value.toString());
+          if (decodedResponse['success'].toString() == 'true') {
+            // _kycResponseModel = KycResponseModel.fromJson(decodedResponse);
+            showToast(msg: decodedResponse['status'].toString() , isError: false);
+            notifyListeners();
+
+          }
+        }
+      }).whenComplete(() {
+        isLoadingTransactionUpdate = true;
+        notifyListeners();
+
+      });
+    } catch (e, s) {
+      isLoadingTransactionUpdate = true;
+      notifyListeners();
+      // showToast(
+      //   msg: TTexts.somethingWentWrong,
+      //   isError: true,
+      // );
+      logger
+        ..i(TTexts.checkErrorLogs)
+        ..e(s);
+    }
+  }
+
+
+
+  Future <void> submitWeighBill({
+    required String transactionId, required String item, required String price, required String shippingAddress,
+    required String trackingNumber, required String deliveryDate,
+  }) async {
+    isLoadingWeighBillTransaction = true;
+    notifyListeners();
+
+    try {
+      await transactionService
+          .submitWeighBill(transactionId: transactionId, item: item, price: price, shippingAddress: shippingAddress,
+          trackingNumber: trackingNumber, deliveryDate: deliveryDate)
+          .then((value) async {
+        if (value != null) {
+          final decodedResponse = jsonDecode(value.toString());
+          if (decodedResponse['success'].toString() == 'true') {
+            // _kycResponseModel = KycResponseModel.fromJson(decodedResponse);
+            showToast(msg: decodedResponse['status'].toString() , isError: false);
+            notifyListeners();
+
+          }
+        }
+      }).whenComplete(() {
+        isLoadingWeighBillTransaction = false;
+        notifyListeners();
+
+      });
+    } catch (e, s) {
+      isLoadingWeighBillTransaction = false;
+      notifyListeners();
+      // showToast(
+      //   msg: TTexts.somethingWentWrong,
+      //   isError: true,
+      // );
+      logger
+        ..i(TTexts.checkErrorLogs)
+        ..e(s);
+    }
+  }
+
+
+
+
+
+
+
 
 
 

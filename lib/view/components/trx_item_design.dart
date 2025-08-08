@@ -22,6 +22,7 @@ class TrxItemDesign extends StatelessWidget {
 
       },
       child: Card(
+        color: AppColors.kWhite,
       elevation: 0,
       margin: EdgeInsets.only(bottom: 16.h),
       shape: RoundedRectangleBorder(

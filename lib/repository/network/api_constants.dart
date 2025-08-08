@@ -189,19 +189,29 @@ class ApiConstants {
       Uri(scheme: scheme, host: host, path: '$api/transactions/get-transaction');
 
   Uri get createTransactionUri =>
-      Uri(scheme: scheme, host: host, path: '/create-transaction');
+      Uri(scheme: scheme, host: host, path: '$api/transactions/create-transaction');
 
-  Uri get joinTransactionUri => Uri(scheme: scheme, host: host, path: '/join-transaction');
 
-  Uri get acceptAndUpdateTransactionUri => Uri(scheme: scheme, host: host, path: '/accept-and-update');
-  Uri get rejectTransactionUri => Uri(scheme: scheme, host: host, path: '/reject-transaction');
 
-  Uri get updateTransactionPaymentUri => Uri(scheme: scheme, host: host, path: 'update-payment-status');
+  Uri get completeTransactionUri =>
+      Uri(scheme: scheme, host: host, path: '$api/transactions/confirm');
+
+
+
+  Uri get joinTransactionUri => Uri(scheme: scheme, host: host, path: '$api/transactions/join-transaction');
+
+  Uri get acceptAndUpdateTransactionUri => Uri(scheme: scheme, host: host, path: '$api/transactions/accept-and-update');
+  Uri get rejectTransactionUri => Uri(scheme: scheme, host: host, path: '$api/transactions/reject-transaction');
 
   Uri cancelTransactionUri({required String transactionId}) => Uri(
       scheme: scheme,
       host: host,
-      path: '/cancel/$transactionId');
+      path: '$api/transactions/cancel/$transactionId');
+
+  Uri updatePaymentAmountUri({required String transactionId}) => Uri(
+      scheme: scheme,
+      host: host,
+      path: '$api/transactions/update-payment-details/$transactionId');
 
 
   ///<------------------------------- Http and Api Headers Begin Here ----------------------------------->

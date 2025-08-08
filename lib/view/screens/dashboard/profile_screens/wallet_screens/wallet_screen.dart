@@ -4,6 +4,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:sylo/config/app_colors.dart';
 import 'package:sylo/view/components/custom_text.dart';
 
+import '../../../../../src/components.dart';
+
 class WalletScreen extends StatefulWidget {
   const WalletScreen({super.key});
 
@@ -15,20 +17,19 @@ class _WalletScreenState extends State<WalletScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF6F8FA),
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        title: Text(
-          'My Wallet',
-          style: GoogleFonts.poppins(
-            fontSize: 20.sp,
-            fontWeight: FontWeight.w600,
-            color: Colors.black87,
+      backgroundColor: AppColors.kScaffoldBackgroundColor,
+      appBar: AppBars.mainAppBar(context,
+          backgroundColor: AppColors.kScaffoldBackgroundColor,
+          arrowBackColor: null, isVisible: false, bottomVisible: true,
+          bottom: PreferredSize(
+            preferredSize: const Size.fromHeight(8),
+            child: Container(
+              height: 8,
+              color: const Color(0xFFF6F8FA), // Your separator color
+            ),
+
           ),
-        ),
-        centerTitle: true,
-      ),
+          text: "Wallet"),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(16.w),
         child: Column(

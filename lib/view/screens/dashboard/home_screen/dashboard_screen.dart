@@ -20,7 +20,7 @@ class _DashBoardScreenState extends ConsumerState<DashBoardScreen> {
   List<Widget> dashboardPages = [
     const HomeScreen(),
     const WalletScreen(),
-    const BookingsScreen(),
+    const JoinTransactionScreen(),
     const TransactionHistoryScreen(status: "All"),
     const ProfileScreen(),
   ];

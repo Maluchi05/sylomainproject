@@ -1,13 +1,16 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:sylo/config/app_colors.dart';
 import 'package:sylo/model/response/transaction_history_response.dart';
 import 'package:sylo/src/components.dart';
 import 'package:sylo/utils/custom_print.dart';
-class TransactionHistoryDetailsCard extends StatelessWidget {
+import 'package:sylo/utils/enums.dart';
+import 'package:sylo/view_model/dashboard/trx_view_model.dart';
+class TransactionHistoryDetailsCard extends ConsumerWidget {
 
   final Transaction trxResponseModel;
 
@@ -30,15 +33,17 @@ class TransactionHistoryDetailsCard extends StatelessWidget {
 
 
   @override
-  Widget build(BuildContext context) {
-    logger.w(trxResponseModel.toJson());
+  Widget build(BuildContext context, WidgetRef ref) {
+    // logger.w(trxResponseModel.toJson());
+
+    var trxProvider = ref.watch(trxViewModel);
     return Scaffold(
       backgroundColor: AppColors.kScaffoldBackgroundColor,
       appBar: AppBars.mainAppBar(
         context,
         backgroundColor: AppColors.kScaffoldBackgroundColor,
         arrowBackColor: AppColors.kBlack4,
-        text: "Transaction Detail",
+        text: "Transaction Details",
         textSize: 20,
         bottomVisible: true,
         bottom: PreferredSize(
@@ -52,7 +57,7 @@ class TransactionHistoryDetailsCard extends StatelessWidget {
 
       ),
       body: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14),
+        padding: EdgeInsets.all(14.r),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -61,11 +66,12 @@ class TransactionHistoryDetailsCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                TextView( text:
-                  "${trxResponseModel.userId!.lastName} ${trxResponseModel.userId!.lastName}",
+                trxResponseModel.participants!.isNotEmpty
+                    ? TextView( text:
+                  "${trxResponseModel.participants!.first.firstName.toString() ?? ''} ${trxResponseModel.participants?.first.lastName.toString() ?? ""}",
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                ),
+                ) : TextView(text: "No Participant"),
                 Row(
                   children: [
                     Icon(Icons.edit_note_sharp, size: 18.spMin,),
@@ -154,49 +160,52 @@ class TransactionHistoryDetailsCard extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                ElevatedButton(
-                  onPressed: () {
-                    // TODO: Handle submit waybill
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.kPrimary1,
-                    padding: EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
-                  child: TextView( text:'Submit Waybill'),
+
+
+                Visibility(
+                  visible: trxResponseModel.selectedUserType.toString().toLowerCase() == "buyer" ,
+                  replacement: DefaultButtonMain(
+                    buttonState: trxProvider.isLoadingWeighBillTransaction ? ButtonState.loading : ButtonState.idle,
+                    onPressed: (){
+                    }, textColor: AppColors.kWhite,
+                    text: "Submit Weigh-bill", ),
+                  child: DefaultButtonMain(
+                    buttonState: trxProvider.isLoadingWeighBillTransaction ? ButtonState.loading : ButtonState.idle,
+                    onPressed: (){
+                      //trxProvider.completeATransaction(trxResponseModel.id.toString());
+                    }, textColor: AppColors.kWhite,
+                    text: "View Weigh-bill", ),
                 ),
+
+
                 const SizedBox(height: 12),
-                ElevatedButton(
-                  onPressed: () {
-                    // TODO: Handle complete transaction
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.green,
-                    padding: EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
-                  child: TextView( text:'Complete Transaction'),
+
+
+                Visibility(
+                  visible: trxResponseModel.status.toString().toLowerCase() == "pending" ,
+                  child: DefaultButtonMain(
+                    buttonState: trxProvider.isLoadingConfirmTransaction ? ButtonState.loading : ButtonState.idle,
+                    onPressed: (){
+                      trxProvider.completeATransaction(trxResponseModel.id.toString());
+                    }, textColor: AppColors.kWhite,
+                    borderColor:  AppColors.kGreen,  color: AppColors.kGreen,
+                    text: "Complete Transaction", ),
                 ),
+
                 const SizedBox(height: 12),
-                OutlinedButton(
-                  onPressed: () {
-                    // TODO: Handle cancel
-                    Navigator.of(context).pop();
-                  },
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: Colors.red,
-                    side: BorderSide(color: Colors.red),
-                    padding: EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
-                  child: TextView( text:'Cancel'),
-                ),
+
+                Visibility(
+                  visible: trxResponseModel.status.toString().toLowerCase() != "cancelled" ,
+                  child: DefaultButtonMain(
+                    buttonState: trxProvider.isLoadingCancelTransaction ? ButtonState.loading : ButtonState.idle,
+                    onPressed: (){
+                      trxProvider.cancelATransaction(trxResponseModel.id.toString());
+                    },
+                    loaderColor: AppColors.kRed,
+                    color: AppColors.kWhite, textColor: Colors.red,
+                    borderColor: Colors.red,
+                    text: "Cancel", ),
+                )
               ],
             )
           ],

@@ -44,7 +44,15 @@ class _TransactionHistoryScreenState extends ConsumerState<TransactionHistoryScr
         backgroundColor: AppColors.kScaffoldBackgroundColor,
         appBar: AppBars.mainAppBar(context,
             backgroundColor: AppColors.kScaffoldBackgroundColor,
-            arrowBackColor: null,
+            arrowBackColor: null, isVisible: false, bottomVisible: true,
+            bottom: PreferredSize(
+              preferredSize: const Size.fromHeight(8),
+              child: Container(
+                height: 8,
+                color: const Color(0xFFF6F8FA), // Your separator color
+              ),
+
+            ),
             text: "Transactions"),
         body: SafeArea(
           child: Column(
