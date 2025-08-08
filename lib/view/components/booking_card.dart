@@ -9,7 +9,7 @@ class BookingCard extends StatelessWidget {
   final String serviceName;
   final int bookings;
   final String image,serviceId;
-  
+
 
   const BookingCard({
     super.key,

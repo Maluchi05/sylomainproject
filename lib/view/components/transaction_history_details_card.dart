@@ -1,5 +1,11 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
+import 'package:sylo/config/app_colors.dart';
 import 'package:sylo/model/response/transaction_history_response.dart';
+import 'package:sylo/src/components.dart';
 import 'package:sylo/utils/custom_print.dart';
 class TransactionHistoryDetailsCard extends StatelessWidget {
 
@@ -14,7 +20,7 @@ class TransactionHistoryDetailsCard extends StatelessWidget {
     if (trxResponseModel.status == "cancelled") return Colors.red;
     switch (trxResponseModel.status.toString().toLowerCase()) {
       case 'pending':
-        return Colors.amber;
+        return AppColors.kPrimary1;
       case 'completed':
         return Colors.green;
       default:
@@ -23,136 +29,174 @@ class TransactionHistoryDetailsCard extends StatelessWidget {
   }
 
 
-
   @override
   Widget build(BuildContext context) {
     logger.w(trxResponseModel.toJson());
-    return Card(
-      color: const Color(0xFF1C1E24),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      margin: const EdgeInsets.all(8),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
+    return Scaffold(
+      backgroundColor: AppColors.kScaffoldBackgroundColor,
+      appBar: AppBars.mainAppBar(
+        context,
+        backgroundColor: AppColors.kScaffoldBackgroundColor,
+        arrowBackColor: AppColors.kBlack4,
+        text: "Transaction Detail",
+        textSize: 20,
+        bottomVisible: true,
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(8),
+          child: Container(
+            height: 8,
+            color: const Color(0xFFF4F4F4), // Your separator color
+          ),
+
+        ),
+
+      ),
+      body: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Header
+            // Gap(100),
+
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                TextView( text:
+                  "${trxResponseModel.userId!.lastName} ${trxResponseModel.userId!.lastName}",
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+                Row(
                   children: [
-                    Text("No participant yet",
-                        style: TextStyle(color: Colors.white70, fontSize: 13)),
-                    Text("BUYER TRANSACTION",
-                        style: TextStyle(color: Colors.grey, fontSize: 11)),
+                    Icon(Icons.edit_note_sharp, size: 18.spMin,),
+                    SizedBox(width: 12),
+                    Icon(CupertinoIcons.chat_bubble_text_fill, size: 18.spMin),
                   ],
                 ),
+              ],
+            ),
+            TextView( text:
+              trxResponseModel.userRole.toString(),
+            ),
+            const SizedBox(height: 16),
+
+            // Amount & Status
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                TextView( text:
+                  'NGN ${double.parse(trxResponseModel.paymentAmount.toString()).toStringAsFixed(2)}',
+                  color: AppColors.kPrimary1,
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                   decoration: BoxDecoration(
                     color: getStatusColor(),
                     borderRadius: BorderRadius.circular(4),
                   ),
-                  child: Text(
-                    trxResponseModel.status.toString() == 'cancelled' ? "CANCELLED" : trxResponseModel.status.toString().toUpperCase(),
-                    style: const TextStyle(color: Colors.white, fontSize: 12),
+                  child: TextView( text:
+                    trxResponseModel.status.toString(),   color: Colors.white,
+                    fontWeight: FontWeight.w600,
                   ),
+                )
+              ],
+            ),
+            const SizedBox(height: 16),
+
+            // Escrow
+            _labelValueRow('Escrow', trxResponseModel.locked == true ? 'Locked' : 'Not Locked'),
+            const SizedBox(height: 16),
+
+            // Contact & Created
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                _labelValueColumn('Contact', trxResponseModel.email.toString()),
+                _labelValueColumn(
+                  'Created',
+                  DateFormat.yMMMd().format(DateTime.parse(trxResponseModel.createdAt.toString())),
                 ),
               ],
             ),
-            const SizedBox(height: 10),
-
-            // Amount
-            Text(
-              "₦${trxResponseModel.paymentAmount }",
-              style: const TextStyle(
-                  color: Colors.lightBlueAccent,
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 10),
-
-            // Escrow Info
-            infoRow("ESCROW STATUS", trxResponseModel.status.toString() ),
-            infoRow("Contact", trxResponseModel.status.toString() ),
-            infoRow("Created", trxResponseModel.status.toString() ),
-            infoRow("Bank",  trxResponseModel.status.toString() ),
-            infoRow("Account",  trxResponseModel.status.toString() ),
-
-            const SizedBox(height: 8),
-
-            // Transaction ID
-            const Text("Transaction ID",
-                style: TextStyle(color: Colors.grey, fontSize: 12)),
-            const SizedBox(height: 4),
-            SelectableText(
-              trxResponseModel.id.toString() ,
-              style: const TextStyle(color: Colors.white70, fontSize: 13),
-            ),
-
-            const SizedBox(height: 8),
-
-            // Description
-            const Text("Description",
-                style: TextStyle(color: Colors.grey, fontSize: 12)),
-            const SizedBox(height: 4),
-            TextField(
-              controller: TextEditingController(text:  trxResponseModel.productDetails.toString() ),
-              readOnly: true,
-              style: const TextStyle(color: Colors.white),
-              decoration: InputDecoration(
-                filled: true,
-                fillColor: const Color(0xFF2A2D35),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide.none,
-                ),
-                contentPadding:
-                const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-              ),
-            ),
-
             const SizedBox(height: 16),
 
-            // Action Buttons
+            // Transaction ID
+            TextView( text:
+              'Transaction ID', fontWeight: FontWeight.w500
+            ),
+            ///const SizedBox(height: 4),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                TextView( text:
+                  trxResponseModel.id.toString(), overflow: TextOverflow.ellipsis,
+                ),
+                IconButton(
+                  onPressed: () {
+                    Clipboard.setData( ClipboardData(text: trxResponseModel.id.toString()));
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: TextView( text:'Transaction ID copied', color: AppColors.kWhite,)),
+                    );
+                  },
+                  icon: Icon(Icons.copy, color: AppColors.kPrimaryBlack, size: 16),
+                )
+              ],
+            ),
+            const SizedBox(height: 16),
+
+            // Description
+            _labelValueRow('Description', trxResponseModel.productDetails!.description.toString()),
+            const SizedBox(height: 24),
+
+            // Buttons
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 ElevatedButton(
-                  onPressed: (){},
+                  onPressed: () {
+                    // TODO: Handle submit waybill
+                  },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blue,
+                    backgroundColor: AppColors.kPrimary1,
+                    padding: EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
                   ),
-                  child: const Text("📦 View Waybill"),
+                  child: TextView( text:'Submit Waybill'),
                 ),
-                if (! (trxResponseModel.status.toString() == 'cancelled')) ...[
-                  const SizedBox(height: 8),
-                  ElevatedButton(
-                    onPressed: (){},
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.green,
+                const SizedBox(height: 12),
+                ElevatedButton(
+                  onPressed: () {
+                    // TODO: Handle complete transaction
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.green,
+                    padding: EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
                     ),
-                    child: const Text("✅ Complete Transaction"),
                   ),
-                  const SizedBox(height: 8),
-                  ElevatedButton(
-                    onPressed: (){},
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.amber[700],
+                  child: TextView( text:'Complete Transaction'),
+                ),
+                const SizedBox(height: 12),
+                OutlinedButton(
+                  onPressed: () {
+                    // TODO: Handle cancel
+                    Navigator.of(context).pop();
+                  },
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Colors.red,
+                    side: BorderSide(color: Colors.red),
+                    padding: EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
                     ),
-                    child: const Text("💰 Fund Transaction"),
                   ),
-                  const SizedBox(height: 8),
-                  ElevatedButton(
-                    onPressed: (){},
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.red,
-                    ),
-                    child: const Text("❌ Cancel Transaction"),
-                  ),
-                ]
+                  child: TextView( text:'Cancel'),
+                ),
               ],
             )
           ],
@@ -161,19 +205,27 @@ class TransactionHistoryDetailsCard extends StatelessWidget {
     );
   }
 
-  Widget infoRow(String label, String value) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 2),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(label,
-              style: const TextStyle(color: Colors.grey, fontSize: 12)),
-          Text(value,
-              style: const TextStyle(color: Colors.white70, fontSize: 13)),
-        ],
-      ),
+
+  Widget _labelValueColumn(String label, String value) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextView( text: label,  fontWeight: FontWeight.w500),
+        const SizedBox(height: 4),
+        TextView( text: value,  )
+      ],
     );
   }
-}
 
+  Widget _labelValueRow(String label, String value) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextView( text: label,  fontWeight: FontWeight.w500),
+        const SizedBox(height: 4),
+        TextView( text: value,  )
+      ],
+    );
+  }
+
+}

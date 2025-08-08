@@ -14,101 +14,114 @@ class TrxItemDesign extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 0.w),
-      child: GestureDetector(
-        onTap: (){
-          context.push(AppRouteNames.trxDetailsScreen,extra: {
-            "trxResponseModel" : trxResponseModel
-          });
+    return GestureDetector(
+      onTap: (){
+        context.push(AppRouteNames.trxDetailsScreen,extra: {
+          "trxResponseModel" : trxResponseModel
+        });
 
-        },
-        child: Card(
-          surfaceTintColor: Colors.white,
-          color: Colors.white,
-          elevation: 2,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12.r),
-          ),
-          child: SizedBox(
-            height: 80.h,
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12.w),
-              child: Row(
-                children: [
-                  Container(
-                    height: 40.h,
-                    width: 40.h,
-                    decoration: BoxDecoration(
-                      color: AppColors.kPrimary1.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(8.r),
-                    ),
-                    child: const Icon(Icons.wallet_giftcard, color: AppColors.kPrimary1),
+      },
+      child: Card(
+      elevation: 0,
+      margin: EdgeInsets.only(bottom: 16.h),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12.r),
+        side: BorderSide(color: const Color(0xFFE0E0E0)), // light border
+      ),
+      child: Padding(
+        padding: EdgeInsets.all(12.w),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            /// Date and Status Row
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                TextView(
+                  text: UtilFunctions.formatDate(trxResponseModel.createdAt.toString()),
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w600,
+                ),
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+                  decoration: BoxDecoration(
+                    color: getStatusColor().withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(20.r),
                   ),
-                  SizedBox(width: 12.w),
-                  Expanded(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        TextView(
-                          text: trxResponseModel.productDetails?.description ?? "No Description",
-                          maxLines: 1,
-                          textOverflow: TextOverflow.ellipsis,
-                          fontSize: 13.sp,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.black87,
-                        ),
-                        SizedBox(height: 4.h),
-                        TextView(
-                          text: UtilFunctions.formatDate(trxResponseModel.createdAt.toString()),
-                          fontSize: 11.sp,
-                          fontWeight: FontWeight.w400,
-                          color: Colors.grey.shade600,
-                        ),
-                      ],
-                    ),
+                  child: TextView(
+                    text: UtilFunctions.capitalizeAllWord( trxResponseModel.status.toString()),
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
+                    color: getStatusColor()
                   ),
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      TextView(
-                        text: 'NGN ${UtilFunctions.formatAmount(double.parse(trxResponseModel.paymentAmount != null ? trxResponseModel.paymentAmount.toString() : '0'))}',
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.black,
-                      ),
-                      SizedBox(height: 4.h),
-                      Container(
-                        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
-                        decoration: BoxDecoration(
-                          color: getColour(trxResponseModel.userRole.toString()).withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(6.r),
-                        ),
-                        child: TextView(
-                          text: UtilFunctions.capitalizeAllWord(trxResponseModel.userRole.toString()),
-                          fontSize: 11.sp,
-                          fontWeight: FontWeight.w500,
-                          color: getColour(trxResponseModel.buyerConfirmed.toString().toLowerCase()),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ),
+            SizedBox(height: 12.h),
+
+            /// Image and Details
+            Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8.r),
+                  child: Image.asset(
+                    AppImagesPngs.orderImage,
+                    width: 56.w,
+                    height: 56.h,
+                    errorBuilder: (context, error, stackTrace) {
+                      return Icon( color: AppColors.kPrimary1,
+                        Icons.shopping_cart_checkout,
+                        size: 56.w, // relative size using screen_util
+                      );
+                    },
+                  ),
+                ),
+
+                SizedBox(width: 14.w),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    TextView(
+                      text:  trxResponseModel.productDetails!.description.toString(),
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    SizedBox(height: 4.h),
+                    // TextView(
+                    //   text: '$bookings booked',
+                    //   fontSize: 14.sp,
+                    //   color: Colors.grey,
+                    // ),
+                    // SizedBox(height: 2.h),
+                    TextView(
+                      text: 'Service ID: ${ trxResponseModel.id!.toString()}',
+                      fontSize: 14.sp,
+                      color: Colors.grey,
+                    ),
+                  ],
+                ),
+              ],
+            )
+          ],
         ),
       ),
+    ),
     );
   }
 
-  Color getColour(String status) {
-    final normalized = status.toLowerCase();
-    if (normalized == "debit") return Colors.red;
-    return Colors.green;
+
+  Color getStatusColor() {
+    if (trxResponseModel.status == "cancelled") return Colors.red;
+    switch (trxResponseModel.status.toString().toLowerCase()) {
+      case 'pending':
+        return AppColors.kPrimary1;
+      case 'completed':
+        return Colors.green;
+      default:
+        return Colors.grey;
+    }
   }
+
 }
 
 

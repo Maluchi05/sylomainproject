@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const kPrimary1 = Color(0xff947432);
-  static const kPrimary1Dark = Color(0xff865503);
+  static const kPrimary1 = Color(0xFFD1A03F);
+  static const kPrimary1Dark = Color(0xff947432);
   static const kPrimary2 = Color(0xff1E244D);
   static const kFoundation = Color(0xffC09FFF);
   static const kButtonFoundation = Color(0xffEAEBFE);
