@@ -211,16 +211,17 @@ class ApiService extends ApiConstants with RetryFunc {
       logger.e(error.response!.statusCode);
       logger.e(error.response!.data.toString() +
           error.requestOptions.path.toString());
-      var decodedRes = jsonDecode(error.response!.data);
-
-      if (canShowToast) {
-        showToast(
-          msg: UtilFunctions.capitalizeAllWord(decodedRes['error'] ??
-              error.response!.data['error'] ??
-              "Something went wrong"),
-          isError: true,
-        );
-      }
+     /// var decodedRes = jsonDecode(error.response!.data);
+      //
+      // if (canShowToast) {
+      //   showToast(
+      //     msg: UtilFunctions.capitalizeAllWord(decodedRes['error'] ??
+      //         error.response!.data['error'] ??
+      //         "Something went wrong"),
+      //     isError: true,
+      //   );
+      // }
+      return _dioResponse(error.response!, canShowToast: canShowToast);
     } on FormatException catch (error) {
       logger.e('FormatException: $error');
       throw HttpException('Bad response format: $error');
@@ -487,7 +488,7 @@ class ApiService extends ApiConstants with RetryFunc {
         // log(response.data);
         if (canShowSuccessToast) {
           responseJson = json.decode(response.data.toString());
-          status = responseJson['status'] as String;
+          status = responseJson['success'] as String;
           message = responseJson['error'];
           if (message != null) {
             showToast(msg: '$status\n$message', isError: false);
@@ -507,7 +508,7 @@ class ApiService extends ApiConstants with RetryFunc {
         logger.e(response.data);
         if (canShowToast) {
           responseJson = json.decode(response.data.toString());
-          status = responseJson['status'] as String;
+          status = responseJson['success'] as String;
           message = responseJson['error'];
           if (message != null) {
             showToast(msg: '$status\n$message', isError: true);
@@ -569,7 +570,7 @@ class ApiService extends ApiConstants with RetryFunc {
         ///* This is a catch block for when the server returns a 409.
         logger.e(response.data);
         responseJson = json.decode(response.data.toString());
-        status = responseJson['status'] as String;
+        status = responseJson['success'] as String;
         message = responseJson['error'];
         if (message != null) {
           showToast(msg: '$status\n$message', isError: true);
@@ -586,21 +587,21 @@ class ApiService extends ApiConstants with RetryFunc {
         );
         logger.e(response.data);
         throw Exception(
-          'Error occured while Communication with Server with StatusCode: ${response.statusCode}',
+          'Error occurred while Communication with Server with StatusCode: ${response.statusCode}',
         );
       default:
         if (canShowToast) {
           responseJson = json.decode(response.data.toString());
-          status = responseJson['status'] as String;
+          status = responseJson['success'] as String;
           message = responseJson['error'];
           if (message != null) {
             showToast(msg: '$status\n$message', isError: true);
           }
         }
         logger.e(response.data);
-        throw Exception(
-          'Something went wrong: ${response.statusCode}',
-        );
+        // throw Exception(
+        //   'Something went wrong: ${response.statusCode}',
+        // );
     }
   }
 

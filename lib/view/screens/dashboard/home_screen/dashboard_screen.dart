@@ -93,42 +93,22 @@ class _DashBoardScreenState extends ConsumerState<DashBoardScreen> {
               ),
               items: [
                 BottomNavigationBarItem(
-                  icon: _buildIcon(
-                    dashProvider.currentIndex == 0
-                        ? AppImagesPngs.homeIconSelectedPng
-                        : AppImagesPngs.homeIconPng,
-                    fallback: Icons.home,
-                  ),
+                  icon: _buildIcon( Icons.home,),
                   label: TTexts.homeText,
                 ),
 
                 BottomNavigationBarItem(
-                  icon: _buildIcon(
-                    dashProvider.currentIndex == 1
-                        ? AppImagesPngs.cardIconSelectedPng
-                        : AppImagesPngs.cardIconPng,
-                    fallback: Icons.credit_card,
-                  ),
+                  icon: _buildIcon( Icons.credit_card,),
                   label: "Transaction",
                 ),
 
 
                 BottomNavigationBarItem(
-                  icon: _buildIcon(
-                    dashProvider.currentIndex == 2
-                        ? AppImagesPngs.walletIconSelectedPng
-                        : AppImagesPngs.walletIconPng,
-                    fallback: Icons.account_balance_wallet,
-                  ),
+                  icon: _buildIcon(Icons.account_balance_wallet,),
                   label: "Wallet",
                 ),
                 BottomNavigationBarItem(
-                  icon: _buildIcon(
-                    dashProvider.currentIndex == 3
-                        ? AppImagesPngs.historySelectedIconPng
-                        : AppImagesPngs.historyIconPng,
-                    fallback: Icons.person,
-                  ),
+                  icon: _buildIcon(Icons.person,),
                   label: "Profile",
                 ),
               ],
@@ -201,15 +181,8 @@ class _DashBoardScreenState extends ConsumerState<DashBoardScreen> {
   }
 
 
-  Widget _buildIcon(String assetPath, {required IconData fallback}) {
-    return Image.asset(
-      assetPath,
-      width: 24.w,
-      height: 24.h,
-      errorBuilder: (context, error, stackTrace) {
-        return Icon(fallback, size: 24.w);
-      },
-    );
+  Widget _buildIcon(IconData icon,) {
+    return Icon(icon, size: 24.w);
   }
 }
 

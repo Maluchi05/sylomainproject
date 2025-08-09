@@ -24,7 +24,7 @@ class AppImagesPngs {
   //dashboard
   static const homeIconPng = '${_baseUrl}home_icon.png';
   static const homeIconSelectedPng = '${_baseUrl}home_icon_active.png';
-  static const walletIconPng = '${_baseUrl}wallet_icon.png';
+  // static const walletIconPng = '${_baseUrl}wallet_icon.png';
   static const walletIconSelectedPng = '${_baseUrl}wallet_selected.png';
   static const cardIconPng = '${_baseUrl}card_icon.png';
   static const cardIconSelectedPng = '${_baseUrl}card_icon_active.png';
