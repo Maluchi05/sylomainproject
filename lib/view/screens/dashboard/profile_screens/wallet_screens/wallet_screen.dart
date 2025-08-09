@@ -19,7 +19,7 @@ class _WalletScreenState extends State<WalletScreen> {
       backgroundColor: AppColors.kScaffoldBackgroundColor,
       appBar: AppBars.mainAppBar(context,
           backgroundColor: AppColors.kScaffoldBackgroundColor,
-          arrowBackColor: Colors.black, isVisible: true, bottomVisible: true,
+          arrowBackColor: null, isVisible: false, bottomVisible: true,
           bottom: PreferredSize(
             preferredSize: const Size.fromHeight(8),
             child: Container(

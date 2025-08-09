@@ -59,53 +59,137 @@ class _DashBoardScreenState extends ConsumerState<DashBoardScreen> {
       child: Scaffold(
         backgroundColor: theme.scaffoldBackgroundColor,
         body: dashboardPages[dashProvider.currentIndex],
-        bottomNavigationBar: CurvedNavigationBar(
-          index: dashProvider.currentIndex,
-          height: 60.h,
-          backgroundColor: Colors.transparent, // So you see the page beneath
-          color: Colors.white,
-          buttonBackgroundColor: AppColors.kPrimary1,
-          animationCurve: Curves.easeInOut,
-          animationDuration: const Duration(milliseconds: 300),
-          onTap: (index) {
-            dashProvider.setPageIndex(selectedPageIndex: index);
-          },
-          items: [
-            _buildNavIcon(
-              dashProvider.currentIndex == 0
-                  ? AppImagesPngs.homeIconSelectedPng
-                  : AppImagesPngs.homeIconPng,
-              fallback: Icons.home,
+        bottomNavigationBar: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.only(
+              topRight: Radius.circular(16.r),
+              topLeft: Radius.circular(16.r),
             ),
-            _buildNavIcon(
-              dashProvider.currentIndex == 1
-                  ? AppImagesPngs.rewardIconSelected
-                  : AppImagesPngs.rewardIcon,
-              fallback: Icons.card_giftcard,
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(16.r),
+              topRight: Radius.circular(16.r),
             ),
-
-            _buildNavIcon(
-              dashProvider.currentIndex == 2
-                  ? AppImagesPngs.walletIconSelectedPng
-                  : AppImagesPngs.walletIconPng,
-              fallback: Icons.account_balance_wallet,
+            child: BottomNavigationBar(
+              backgroundColor: Colors.white,
+              type: BottomNavigationBarType.fixed,
+              currentIndex: dashProvider.currentIndex,
+              onTap: (index) {
+                dashProvider.setPageIndex(selectedPageIndex: index);
+              },
+              showUnselectedLabels: true,
+              selectedItemColor: AppColors.kPrimary1,
+              unselectedItemColor: AppColors.kSubText600,
+              selectedLabelStyle: TextStyle(
+                fontFamily: TTexts.satoshiFont,
+                fontSize: 14.spMin,
+                fontWeight: FontWeight.w700,
+              ),
+              unselectedLabelStyle: TextStyle(
+                fontFamily: TTexts.satoshiFont,
+                fontSize: 14.spMin,
+                fontWeight: FontWeight.w400,
+              ),
+              items: [
+                BottomNavigationBarItem(
+                  icon: _buildIcon(
+                    dashProvider.currentIndex == 0
+                        ? AppImagesPngs.homeIconSelectedPng
+                        : AppImagesPngs.homeIconPng,
+                    fallback: Icons.home,
+                  ),
+                  label: TTexts.homeText,
+                ),
+                BottomNavigationBarItem(
+                  icon: _buildIcon(
+                    dashProvider.currentIndex == 1
+                        ? AppImagesPngs.walletIconSelectedPng
+                        : AppImagesPngs.walletIconPng,
+                    fallback: Icons.account_balance_wallet,
+                  ),
+                  label: "Transactions",
+                ),
+                // BottomNavigationBarItem(
+                //   icon: _buildIcon(
+                //     dashProvider.currentIndex == 2
+                //         ? AppImagesPngs.rewardIconSelected
+                //         : AppImagesPngs.rewardIcon,
+                //     fallback: Icons.card_giftcard,
+                //   ),
+                //   label: "Create",
+                // ),
+                BottomNavigationBarItem(
+                  icon: _buildIcon(
+                    dashProvider.currentIndex == 3
+                        ? AppImagesPngs.cardIconSelectedPng
+                        : AppImagesPngs.cardIconPng,
+                    fallback: Icons.credit_card,
+                  ),
+                  label: "History",
+                ),
+                BottomNavigationBarItem(
+                  icon: _buildIcon(
+                    dashProvider.currentIndex == 4
+                        ? AppImagesPngs.historySelectedIconPng
+                        : AppImagesPngs.historyIconPng,
+                    fallback: Icons.person,
+                  ),
+                  label: "Profile",
+                ),
+              ],
             ),
-
-            _buildNavIcon(
-              dashProvider.currentIndex == 3
-                  ? AppImagesPngs.historySelectedIconPng
-                  : AppImagesPngs.historyIconPng,
-              fallback: Icons.person,
-            ),
-            // _buildNavIcon(
-            //   dashProvider.currentIndex == 3
-            //       ? AppImagesPngs.cardIconSelectedPng
-            //       : AppImagesPngs.cardIconPng,
-            //   fallback: Icons.credit_card,
-            // ),
-
-          ],
+          ),
         ),
+
+
+        // CurvedNavigationBar(
+        //   index: dashProvider.currentIndex,
+        //   height: 60.h,
+        //   backgroundColor: Colors.transparent, // So you see the page beneath
+        //   color: Colors.white,
+        //   buttonBackgroundColor: AppColors.kPrimary1,
+        //   animationCurve: Curves.easeInOut,
+        //   animationDuration: const Duration(milliseconds: 300),
+        //   onTap: (index) {
+        //     dashProvider.setPageIndex(selectedPageIndex: index);
+        //   },
+        //   items: [
+        //     _buildNavIcon(
+        //       dashProvider.currentIndex == 0
+        //           ? AppImagesPngs.homeIconSelectedPng
+        //           : AppImagesPngs.homeIconPng,
+        //       fallback: Icons.home,
+        //     ),
+        //     _buildNavIcon(
+        //       dashProvider.currentIndex == 1
+        //           ? AppImagesPngs.rewardIconSelected
+        //           : AppImagesPngs.rewardIcon,
+        //       fallback: Icons.card_giftcard,
+        //     ),
+        //
+        //     _buildNavIcon(
+        //       dashProvider.currentIndex == 2
+        //           ? AppImagesPngs.walletIconSelectedPng
+        //           : AppImagesPngs.walletIconPng,
+        //       fallback: Icons.account_balance_wallet,
+        //     ),
+        //
+        //     _buildNavIcon(
+        //       dashProvider.currentIndex == 3
+        //           ? AppImagesPngs.historySelectedIconPng
+        //           : AppImagesPngs.historyIconPng,
+        //       fallback: Icons.person,
+        //     ),
+        //     // _buildNavIcon(
+        //     //   dashProvider.currentIndex == 3
+        //     //       ? AppImagesPngs.cardIconSelectedPng
+        //     //       : AppImagesPngs.cardIconPng,
+        //     //   fallback: Icons.credit_card,
+        //     // ),
+        //
+        //   ],
+        // ),
 
       ),
     );

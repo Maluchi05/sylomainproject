@@ -5,7 +5,6 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jwt_decode/jwt_decode.dart';
-// import 'package:jwt_decoder/jwt_decoder.dart';
 import 'package:sylo/model/local/dummy_data.dart';
 import 'package:sylo/src/utils.dart';
 import 'package:shared_preferences/shared_preferences.dart';

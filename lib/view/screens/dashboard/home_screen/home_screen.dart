@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sylo/config/app_colors.dart';
 import 'package:sylo/config/app_images.dart';
 import 'package:sylo/model/local/dummy_data.dart';
+import 'package:sylo/routing/app_routing.dart';
 import 'package:sylo/src/components.dart';
 import 'package:sylo/view_model/dashboard/trx_view_model.dart';
 
@@ -22,7 +24,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   final TextEditingController _transactionIdController = TextEditingController();
 
   final trxFormKey = GlobalKey<FormState>();
-  String selectedRole = 'Seller';
+  String selectedRole = '';
 
 
   @override
@@ -238,6 +240,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         setState(() {
           selectedRole = title;
         });
+
+        context.push(AppRouteNames.newTrxScreen, extra: {
+          "trxType" : selectedRole
+        });
       },
       child: Container(
         width: 190.w,
@@ -245,23 +251,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         decoration: BoxDecoration(
           color: AppColors.kPrimary1,
           borderRadius: BorderRadius.circular(12.r),
-          border: isSelected
-              ? Border.all(color: AppColors.kPrimary1Dark, width: 2)
-              : null,
-          boxShadow: [
-            if (isSelected)
-              BoxShadow(
-                color: AppColors.kPrimary1Dark.withOpacity(0.3),
-                blurRadius: 10,
-                offset: const Offset(0, 4),
-              ),
-          ],
+          // border: isSelected
+          //     ? Border.all(color: AppColors.kPrimary1Dark, width: 2)
+          //     : null,
+          // boxShadow: [
+          //   if (isSelected)
+          //     BoxShadow(
+          //       color: AppColors.kPrimary1Dark.withOpacity(0.3),
+          //       blurRadius: 10,
+          //       offset: const Offset(0, 4),
+          //     ),
+          // ],
         ),
         child: Column(
           children: [
             CircleAvatar(
-              backgroundColor:
-              isSelected ? AppColors.kPrimary1Dark : AppColors.kPrimary1,
+              backgroundColor: AppColors.kPrimary1Dark,
               child: Icon(icon, color: Colors.white),
             ),
             SizedBox(height: 10.h),

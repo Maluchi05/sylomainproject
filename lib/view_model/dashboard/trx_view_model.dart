@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sylo/model/local/dummy_data.dart';
 import 'package:sylo/model/response/transaction_history_response.dart';
 import 'package:sylo/repository/backend/transaction_backend.dart';
 import 'package:sylo/routing/app_routing.dart';
@@ -165,6 +166,64 @@ class TrxViewModel extends ChangeNotifier {
                 );
               },
             );
+          }
+        }
+      }).whenComplete(() {
+        isLoadingTransactions = false;
+        notifyListeners();
+
+      });
+    } catch (e, s) {
+      isLoadingTransactions = false;
+      notifyListeners();
+      // showToast(
+      //   msg: TTexts.somethingWentWrong,
+      //   isError: true,
+      // );
+      logger
+        ..i(TTexts.checkErrorLogs)
+        ..e(s);
+    }
+  }
+
+
+  Future <void> createATransaction(context,{
+    required String paymentAmount,
+    required String paymentDescription,
+    required String selectedUserType,
+  }) async {
+    isLoadingTransactions = true;
+    notifyListeners();
+
+    try {
+      await transactionService
+          .createTransaction(paymentName: '',  paymentBank: '', paymentAccountNumber: '',
+          email: DummyData.emailAddress.toString(), paymentAmount: paymentAmount, paymentDescription: paymentDescription,
+          selectedUserType: selectedUserType, paymentBankCode: '')
+          .then((value) async {
+        if (value != null) {
+          final decodedResponse = jsonDecode(value.toString());
+         /// final decodedResponse = value;
+          if (decodedResponse['success'].toString() == 'true') {
+            // _kycResponseModel = KycResponseModel.fromJson(decodedResponse);
+           /// showToast(msg: decodedResponse['message'].toString() , isError: false);
+            ///notifyListeners();
+
+            // showDialog(
+            //   context: context,
+            //   builder: (BuildContext context) {
+            //     return AlertDialog(
+            //       backgroundColor: AppColors.kWhite,
+            //       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            //       contentPadding: const EdgeInsets.all(24),
+            //       content: TransactionPreview(
+            //         creator: "${decodedResponse['data']['userId']['firstName']} ${decodedResponse['data']['userId']['lastName']}",
+            //         transactionId: transactionId,
+            //         description:  decodedResponse['data']['productDetails']['description'].toString(),
+            //         price: double.parse( decodedResponse['data']['paymentAmount'].toString()),) ,
+            //     );
+            //   },
+            // );
           }
         }
       }).whenComplete(() {

@@ -71,17 +71,17 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             context.push(AppRouteNames.kycSetUpScreen);
                           },
                         ),
-                        SizedBox(height: 12.h),
-                        const QmDivider(),
-                        SizedBox(height: 12.h),
-                        ProfileList(
-                          iconPath: AppImagesSvgs.boxIcon,
-                          name: TTexts.myWallet,
-                          trailing: Icon(Icons.chevron_right, size: 24),
-                          onTap: () {
-                           context.push(AppRouteNames.walletScreen);
-                          },
-                        ),
+                        // SizedBox(height: 12.h),
+                        // const QmDivider(),
+                        // SizedBox(height: 12.h),
+                        // ProfileList(
+                        //   iconPath: AppImagesSvgs.boxIcon,
+                        //   name: TTexts.myWallet,
+                        //   trailing: Icon(Icons.chevron_right, size: 24),
+                        //   onTap: () {
+                        //    context.push(AppRouteNames.walletScreen);
+                        //   },
+                        // ),
                         SizedBox(height: 12.h),
                         const QmDivider(),
                         SizedBox(height: 12.h),

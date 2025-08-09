@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sylo/src/screens.dart';
 import 'package:sylo/view/components/transaction_history_details_card.dart';
 import 'package:sylo/view/screens/auth_screens/reset_password_screen.dart';
+import 'package:sylo/view/screens/dashboard/transaction_screen/new_transaction_screen.dart';
 
 
 
@@ -25,6 +26,15 @@ class AppRouting {
           final extra = state.extra as Map<dynamic, dynamic>?;
           final int currentIndex = extra?['currentIndex'] ?? 0;
           return DashBoardScreen( currentIndex:  currentIndex,);
+        },
+      ),
+
+      GoRoute(
+        path: AppRouteNames.newTrxScreen,
+        builder: (context, state) {
+          final extra = state.extra as Map<dynamic, dynamic>?;
+          final String trxType = extra?['trxType'] ?? 0;
+          return NewTransactionScreen( trxType:  trxType,);
         },
       ),
       GoRoute(
@@ -122,6 +132,7 @@ class AppRouteNames {
   static const String splashScreen = '/splash-screen';
   static const String onboardingScreen = "/onboarding-screen";
   static const String dashboardScreen = '/dashboard-screen';
+  static const String newTrxScreen = '/new-transaction-screen';
   // static const String welcomeScreen = '/welcome-screen';
   static const String searchScreen = '/Search-screen';
 
