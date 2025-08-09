@@ -27,7 +27,7 @@ InputDecoration customInputDecoration = InputDecoration(
   focusedBorder: OutlineInputBorder(
     borderRadius: BorderRadius.circular(6),
     borderSide:
-    BorderSide(color: const Color(0xff3565A1), width: 2.sp),
+    BorderSide(color: const Color(0xff3565A1), width: 2.spMin),
   ),
     border: const OutlineInputBorder(
       borderSide: BorderSide(color: Colors.redAccent, width: 1.5),

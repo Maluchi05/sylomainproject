@@ -11,7 +11,7 @@ class Gap extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox.square(
-      dimension: size?.sp ?? 10.sp,
+      dimension: size?.spMin ?? 10.spMin,
     );
   }
 }

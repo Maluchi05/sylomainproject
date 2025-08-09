@@ -82,7 +82,7 @@ class _CustomDropDownFieldState extends ConsumerState<CustomDropDownField> {
           children: [
             TextView(
               text: widget.fieldLabel,
-              fontSize: 14.sp,
+              fontSize: 14.spMin,
               fontWeight: FontWeight.w500,
               color: AppColors.kTextGray,
             ),
@@ -100,7 +100,7 @@ class _CustomDropDownFieldState extends ConsumerState<CustomDropDownField> {
                 color: theme.colorScheme.primary,
                 fontWeight: FontWeight.w400,
                 fontFamily: TTexts.satoshiFont,
-                fontSize: widget.fontSize ?? 14.sp,
+                fontSize: widget.fontSize ?? 14.spMin,
               ),
               hint: Text(
                 widget.hint.toString(),
@@ -109,7 +109,7 @@ class _CustomDropDownFieldState extends ConsumerState<CustomDropDownField> {
                       ? const Color(0xFFB0B0B0)
                       : const Color(0xFFB0B0B0),
                   fontFamily: TTexts.satoshiFont,
-                  fontSize: 12.sp,
+                  fontSize: 12.spMin,
                   fontWeight: FontWeight.w400,
                 )
               ),
@@ -121,7 +121,7 @@ class _CustomDropDownFieldState extends ConsumerState<CustomDropDownField> {
                 //       ? const Color(0xFFB0B0B0)
                 //       : const Color(0xFFB0B0B0),
                 //   fontFamily: satoshiFont,
-                //   fontSize: 12.sp,
+                //   fontSize: 12.spMin,
                 //   fontWeight: FontWeight.w400,
                 // ),
                 // prefixIcon: widget.prefixIcon != null ? Padding(
@@ -148,7 +148,7 @@ class _CustomDropDownFieldState extends ConsumerState<CustomDropDownField> {
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(widget.borderRadius),
                   borderSide: BorderSide(
-                      color: theme.primaryColor, width: widget.borderWidth!.sp),
+                      color: theme.primaryColor, width: widget.borderWidth!.spMin),
                 ),
                 errorBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(widget.borderRadius),

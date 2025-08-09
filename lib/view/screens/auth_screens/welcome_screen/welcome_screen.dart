@@ -32,7 +32,7 @@
 //
 //               TextView(
 //                 text: TTexts.welcomeToQuickMed,
-//                 fontSize: 24.sp,
+//                 fontSize: 24.spMin,
 //                 fontWeight: FontWeight.w600,
 //                 textAlign: TextAlign.center,
 //
@@ -43,7 +43,7 @@
 //                 text: TTexts.itIsFreeSecure,
 //                 maxLines: 2,
 //                 color: AppColors.kSubText500,
-//                 fontSize: 16.sp,
+//                 fontSize: 16.spMin,
 //                 textAlign: TextAlign.center,
 //               ),
 //               SizedBox(
@@ -67,7 +67,7 @@
 //                 },
 //                 child: TextView(
 //                   text: TTexts.skip,
-//                   fontSize: 16.sp,
+//                   fontSize: 16.spMin,
 //                   fontWeight: FontWeight.w600,
 //                   color: AppColors.kPrimary1,
 //                 ),

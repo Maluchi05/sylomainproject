@@ -202,7 +202,7 @@ class _CustomTextFieldDropDownState extends ConsumerState<CustomTextFieldDropDow
                   borderRadius: BorderRadius.circular(widget.borderRadius),
                   borderSide: BorderSide(
                       color: theme.primaryColor,
-                      width: widget.borderWidth!.sp),
+                      width: widget.borderWidth!.spMin),
                 ),
                 errorBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(widget.borderRadius),
@@ -225,7 +225,7 @@ class _CustomTextFieldDropDownState extends ConsumerState<CustomTextFieldDropDow
             //   ),
 
             Gap(
-              5.sp,
+              5.spMin,
             ),
 
             Visibility(

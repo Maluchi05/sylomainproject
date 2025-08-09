@@ -87,7 +87,7 @@ Future<void> displayDeleteConfirmationMessageAlert(
                     TextView(
                       text: title,
                       fontWeight: FontWeight.w700,
-                      fontSize: 16.sp,
+                      fontSize: 16.spMin,
                     ),
                     SizedBox(
                       height: 11.h,
@@ -97,7 +97,7 @@ Future<void> displayDeleteConfirmationMessageAlert(
                       fontWeight: FontWeight.w400,
                       textAlign: TextAlign.center,
                       maxLines: 5,
-                      fontSize: 16.sp,
+                      fontSize: 16.spMin,
                     ),
                     SizedBox(
                       height: 26.h,
@@ -182,7 +182,7 @@ Future<void> displayDeleteUserProfileConfirmationMessageAlert(
                     TextView(
                       text: title,
                       fontWeight: FontWeight.w700,
-                      fontSize: 16.sp,
+                      fontSize: 16.spMin,
                     ),
                     SizedBox(
                       height: 11.h,
@@ -194,7 +194,7 @@ Future<void> displayDeleteUserProfileConfirmationMessageAlert(
                         TextView(
                           text: 'Are you sure you want to delete your account?',
                           fontWeight: FontWeight.w500,
-                          fontSize: 14.sp,
+                          fontSize: 14.spMin,
                           maxLines: 3,
                           fontFamily: TTexts.satoshiFont,
                         ),
@@ -203,7 +203,7 @@ Future<void> displayDeleteUserProfileConfirmationMessageAlert(
                           text:
                               'Deleting your account will result in the following:',
                           fontWeight: FontWeight.w500,
-                          fontSize: 14.sp,
+                          fontSize: 14.spMin,
                           maxLines: 3,
                           fontFamily: TTexts.satoshiFont,
                         ),
@@ -211,7 +211,7 @@ Future<void> displayDeleteUserProfileConfirmationMessageAlert(
                         TextView(
                           text: '1. Loss of all your account data.',
                           fontWeight: FontWeight.w500,
-                          fontSize: 14.sp,
+                          fontSize: 14.spMin,
                           maxLines: 3,
                           fontFamily: TTexts.satoshiFont,
                         ),
@@ -219,7 +219,7 @@ Future<void> displayDeleteUserProfileConfirmationMessageAlert(
                           text:
                               '2. Inability to recover your account information.',
                           fontWeight: FontWeight.w500,
-                          fontSize: 14.sp,
+                          fontSize: 14.spMin,
                           maxLines: 3,
                           fontFamily: TTexts.satoshiFont,
                         ),
@@ -229,7 +229,7 @@ Future<void> displayDeleteUserProfileConfirmationMessageAlert(
                               'This action is irreversible. Please consider the consequences before proceeding.',
                           color: Colors.red,
                           fontWeight: FontWeight.w500,
-                          fontSize: 12.sp,
+                          fontSize: 12.spMin,
                           maxLines: 4,
                           fontFamily: TTexts.satoshiFont,
                         ),
@@ -314,7 +314,7 @@ Future<void> displayValidatePasswordAlert(BuildContext context,
                 TextView(
                   text: 'Enter your password',
                   fontWeight: FontWeight.w700,
-                  fontSize: 16.sp,
+                  fontSize: 16.spMin,
                 ),
                 SizedBox(
                   height: 15.h,
@@ -383,13 +383,13 @@ Future<dynamic> displayExitDialog(
         title: Center(
           child: TextView(
             text: 'Exit App',
-            fontSize: 16.sp,
+            fontSize: 16.spMin,
             fontWeight: FontWeight.w600,
           ),
         ),
         content: TextView(
           text: 'Are you sure you want to exit the app?',
-          fontSize: 14.sp,
+          fontSize: 14.spMin,
           maxLines: 2,
           textAlign: TextAlign.center,
           fontWeight: FontWeight.w500,
@@ -451,7 +451,7 @@ Future<dynamic> addPhotosFromCameraOrGalleryDialog(
         // title: Center(
         //   child: TextView(
         //     text: 'Exit App',
-        //     fontSize: 16.sp,
+        //     fontSize: 16.spMin,
         //     fontWeight: FontWeight.w600,
         //   ),
         // ),
@@ -461,7 +461,7 @@ Future<dynamic> addPhotosFromCameraOrGalleryDialog(
             children: [
               TextView(
                 text: 'Add photos from...',
-                fontSize: 18.sp,
+                fontSize: 18.spMin,
                 fontWeight: FontWeight.w500,
               ),
               Gap(15.h),
@@ -474,7 +474,7 @@ Future<dynamic> addPhotosFromCameraOrGalleryDialog(
                       children: [
                         Icon(
                           Icons.photo_camera,
-                          size: 24.sp,
+                          size: 24.spMin,
                           color: themeMode == ThemeMode.light
                               ? AppColors.kPrimary1
                               : AppColors.kPrimary150,
@@ -482,7 +482,7 @@ Future<dynamic> addPhotosFromCameraOrGalleryDialog(
                         const Gap(5),
                         TextView(
                           text: "Gallery",
-                          fontSize: 15.sp,
+                          fontSize: 15.spMin,
                           fontWeight: FontWeight.w400,
                           fontFamily: TTexts.satoshiFont,
                         ),
@@ -496,7 +496,7 @@ Future<dynamic> addPhotosFromCameraOrGalleryDialog(
                       children: [
                         Icon(
                           Icons.image,
-                          size: 24.sp,
+                          size: 24.spMin,
                           color: themeMode == ThemeMode.light
                               ? AppColors.kPrimary1
                               : AppColors.kPrimary150,
@@ -504,7 +504,7 @@ Future<dynamic> addPhotosFromCameraOrGalleryDialog(
                         const Gap(5),
                         TextView(
                           text: "Camera",
-                          fontSize: 15.sp,
+                          fontSize: 15.spMin,
                           fontWeight: FontWeight.w400,
                           fontFamily: TTexts.satoshiFont,
                         ),
@@ -545,7 +545,7 @@ Future<dynamic> displayLogoutDialog(BuildContext context,{
               TextView(
 
                 text: TTexts.logOut,
-                fontSize: 16.sp,
+                fontSize: 16.spMin,
                 fontWeight: FontWeight.w600,
               ),
             ],
@@ -553,7 +553,7 @@ Future<dynamic> displayLogoutDialog(BuildContext context,{
         ),
         content: TextView(
           text: '${DummyData.firstName}, would you like to exit the app?',
-          fontSize: 14.sp,
+          fontSize: 14.spMin,
           maxLines: 2,
           textAlign: TextAlign.center,
           fontWeight: FontWeight.w500,
@@ -629,7 +629,7 @@ Future<void> displayRestrictionMessageAlert(
                     TextView(
                       text: title,
                       fontWeight: FontWeight.w700,
-                      fontSize: 16.sp,
+                      fontSize: 16.spMin,
                     ),
                     SizedBox(
                       height: 11.h,
@@ -639,7 +639,7 @@ Future<void> displayRestrictionMessageAlert(
                       fontWeight: FontWeight.w400,
                       textAlign: TextAlign.center,
                       maxLines: 5,
-                      fontSize: 16.sp,
+                      fontSize: 16.spMin,
                     ),
                     SizedBox(
                       height: 26.h,
@@ -706,7 +706,7 @@ Future<void> displaySwitchConfirmationMessageAlert(
                     TextView(
                       text: title,
                       fontWeight: FontWeight.w700,
-                      fontSize: 16.sp,
+                      fontSize: 16.spMin,
                     ),
                     SizedBox(
                       height: 11.h,
@@ -716,7 +716,7 @@ Future<void> displaySwitchConfirmationMessageAlert(
                         text: message,
                         style: TextStyle(
                             color: themeMode == ThemeMode.light ? Colors.black : AppColors.kWhite,
-                            fontSize: 16.sp,
+                            fontSize: 16.spMin,
                             fontFamily: TTexts.satoshiFont,
                             fontWeight: FontWeight.w400),
 
@@ -729,7 +729,7 @@ Future<void> displaySwitchConfirmationMessageAlert(
                     //   fontWeight: FontWeight.w400,
                     //   textAlign: TextAlign.center,
                     //   maxLines: 5,
-                    //   fontSize: 16.sp,
+                    //   fontSize: 16.spMin,
                     // ),
                     SizedBox(
                       height: 26.h,

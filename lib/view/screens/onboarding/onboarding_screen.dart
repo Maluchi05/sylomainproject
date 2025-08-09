@@ -136,7 +136,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             padding: EdgeInsets.symmetric(vertical: 7.h),
             child: TextView(
               text: TTexts.skip,
-              fontSize: 16.sp,
+              fontSize: 16.spMin,
               fontWeight: FontWeight.w600,
               color: AppColors.kPrimary1,
             ),
@@ -151,7 +151,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           text: '${TTexts.alreadyHaveAnAccountText} ',
           style: TextStyle(
             color: Theme.of(context).colorScheme.primary,
-            fontSize: 16.sp,
+            fontSize: 16.spMin,
             fontFamily: TTexts.satoshiFont,
             fontWeight: FontWeight.w400,
           ),
@@ -160,7 +160,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 text: TTexts.login,
                 style: TextStyle(
                   color: AppColors.kPrimary1,
-                  fontSize: 16.sp,
+                  fontSize: 16.spMin,
                   fontWeight: FontWeight.w600,
                   fontFamily: TTexts.satoshiFont,
                   decorationColor: AppColors.kPrimary1,
@@ -194,7 +194,7 @@ class TextItems extends StatelessWidget {
       children: [
         TextView(
           text: onboardingItemModel[index].title,
-          fontSize: 24.sp,
+          fontSize: 24.spMin,
           fontWeight: FontWeight.w600,
           maxLines: 3,
           textAlign: TextAlign.center,
@@ -204,7 +204,7 @@ class TextItems extends StatelessWidget {
         ),
         TextView(
           text: onboardingItemModel[index].subTitle,
-          fontSize: 16.sp,
+          fontSize: 16.spMin,
           fontWeight: FontWeight.w400,
           maxLines: 3,
           color: AppColors.kSubTextOnboarding,

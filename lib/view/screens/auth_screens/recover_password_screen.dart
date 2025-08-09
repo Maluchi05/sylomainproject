@@ -42,7 +42,7 @@ class _RecoverPasswordScreenState extends ConsumerState<RecoverPasswordScreen> {
               children: [
                 TextView(
                   text: TTexts.recoverPasswordText,
-                  fontSize: 24.sp,
+                  fontSize: 24.spMin,
                   fontWeight: FontWeight.w600,
                 ),
                 SizedBox(
@@ -51,7 +51,7 @@ class _RecoverPasswordScreenState extends ConsumerState<RecoverPasswordScreen> {
                 TextView(
                   text: TTexts.enterEmailAddressToReceivePasswordText,
                   maxLines: 3,
-                  fontSize: 14.sp,
+                  fontSize: 14.spMin,
                 ),
                 SizedBox(
                   height: 32.h,
@@ -93,7 +93,7 @@ class _RecoverPasswordScreenState extends ConsumerState<RecoverPasswordScreen> {
           text: '${TTexts.rememberPasswordText} ',
           style: TextStyle(
             color: Theme.of(context).colorScheme.primary,
-            fontSize: 14.sp,
+            fontSize: 14.spMin,
             fontFamily: TTexts.satoshiFont,
             fontWeight: FontWeight.w400,
           ),
@@ -102,7 +102,7 @@ class _RecoverPasswordScreenState extends ConsumerState<RecoverPasswordScreen> {
               text: TTexts.login,
               style: TextStyle(
                 color: AppColors.kPrimary1,
-                fontSize: 14.sp,
+                fontSize: 14.spMin,
                 fontWeight: FontWeight.w700,
                 decoration: TextDecoration.underline,
                 decorationColor: AppColors.kPrimary1,

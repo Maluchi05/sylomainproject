@@ -65,7 +65,7 @@ class UserProfileCard extends StatelessWidget {
                       style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w600,
-                        fontSize: 16.sp,
+                        fontSize: 16.spMin,
                         letterSpacing: 0.2,
                       ),
                     ),
@@ -77,7 +77,7 @@ class UserProfileCard extends StatelessWidget {
                       style: TextStyle(
                         color: Colors.white70,
                         fontWeight: FontWeight.w400,
-                        fontSize: 13.5.sp,
+                        fontSize: 13.5.spMin,
                       ),
                     ),
                   ],

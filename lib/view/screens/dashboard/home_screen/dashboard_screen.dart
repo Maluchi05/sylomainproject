@@ -6,7 +6,6 @@ import 'package:sylo/src/providers.dart';
 import 'package:sylo/src/screens.dart';
 import 'package:sylo/utils/alerts.dart';
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
-import 'package:sylo/view/screens/dashboard/transaction_screen/create_transaction_screen.dart';
 
 
 class DashBoardScreen extends ConsumerStatefulWidget {
@@ -21,9 +20,8 @@ class _DashBoardScreenState extends ConsumerState<DashBoardScreen> {
 
   List<Widget> dashboardPages = [
     const HomeScreen(),
-    const CreateTransactionScreen(),
-    const JoinTransactionScreen(),
     const TransactionHistoryScreen(status: "All"),
+    const WalletScreen(),
     const ProfileScreen(),
   ];
 
@@ -81,28 +79,31 @@ class _DashBoardScreenState extends ConsumerState<DashBoardScreen> {
             ),
             _buildNavIcon(
               dashProvider.currentIndex == 1
-                  ? AppImagesPngs.walletIconSelectedPng
-                  : AppImagesPngs.walletIconPng,
-              fallback: Icons.account_balance_wallet,
-            ),
-            _buildNavIcon(
-              dashProvider.currentIndex == 2
                   ? AppImagesPngs.rewardIconSelected
                   : AppImagesPngs.rewardIcon,
               fallback: Icons.card_giftcard,
             ),
+
+            _buildNavIcon(
+              dashProvider.currentIndex == 2
+                  ? AppImagesPngs.walletIconSelectedPng
+                  : AppImagesPngs.walletIconPng,
+              fallback: Icons.account_balance_wallet,
+            ),
+
             _buildNavIcon(
               dashProvider.currentIndex == 3
-                  ? AppImagesPngs.cardIconSelectedPng
-                  : AppImagesPngs.cardIconPng,
-              fallback: Icons.credit_card,
-            ),
-            _buildNavIcon(
-              dashProvider.currentIndex == 4
                   ? AppImagesPngs.historySelectedIconPng
                   : AppImagesPngs.historyIconPng,
               fallback: Icons.person,
             ),
+            // _buildNavIcon(
+            //   dashProvider.currentIndex == 3
+            //       ? AppImagesPngs.cardIconSelectedPng
+            //       : AppImagesPngs.cardIconPng,
+            //   fallback: Icons.credit_card,
+            // ),
+
           ],
         ),
 
@@ -375,7 +376,7 @@ class _DashBoardScreenState extends ConsumerState<DashBoardScreen> {
         //         ? dashProvider.getTitle().toString()
         //         : dashProvider.getGuestTitle().toString(),
         //     textStyle: theme.textTheme.titleLarge!.copyWith(
-        //       fontSize: 20.sp,
+        //       fontSize: 20.spMin,
         //     ),
         //   ),
         //   centerTitle: false,

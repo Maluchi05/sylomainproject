@@ -125,7 +125,7 @@ class _CustomTextFieldState extends ConsumerState<CustomTextField> {
           children: [
             TextView(
               text: widget.fieldLabel,
-              fontSize: 14.sp,
+              fontSize: 14.spMin,
               fontWeight: FontWeight.w500,
             ),
             SizedBox(height: 5.h,),
@@ -224,7 +224,7 @@ class _CustomTextFieldState extends ConsumerState<CustomTextField> {
                   borderRadius: BorderRadius.circular(widget.borderRadius),
                   borderSide: BorderSide(
                       color: theme.primaryColor,
-                      width: widget.borderWidth!.sp),
+                      width: widget.borderWidth!.spMin),
                 ),
                 errorBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(widget.borderRadius),
@@ -247,7 +247,7 @@ class _CustomTextFieldState extends ConsumerState<CustomTextField> {
             //   ),
 
             Gap(
-              5.sp,
+              5.spMin,
             ),
 
             Visibility(
@@ -262,7 +262,7 @@ class _CustomTextFieldState extends ConsumerState<CustomTextField> {
                       color: theme.colorScheme.tertiary,
                       fontWeight: FontWeight.bold,
                       fontFamily: 'Campton',
-                      fontSize: 12.sp,
+                      fontSize: 12.spMin,
                     ),
                   ),
                 ),

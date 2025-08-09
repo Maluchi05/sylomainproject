@@ -70,7 +70,7 @@ class _FaqTileState extends State<FaqTile> {
                     child: TextView(
                       text: item.question,
                       fontWeight: FontWeight.bold,
-                      fontSize: 16.sp,
+                      fontSize: 16.spMin,
                     ),
                   ),
                   ImageView.svg(
@@ -88,7 +88,7 @@ class _FaqTileState extends State<FaqTile> {
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
             child: TextView(
               text: item.answer,
-              fontSize: 14.sp,
+              fontSize: 14.spMin,
               fontWeight: FontWeight.normal,
               color: Colors.black87,
             ),

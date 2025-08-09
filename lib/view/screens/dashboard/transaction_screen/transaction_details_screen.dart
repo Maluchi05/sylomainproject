@@ -43,7 +43,7 @@ class TransactionDetailsPage2 extends StatelessWidget {
                     text: "Product Details",
                     color: AppColors.kTextBlack,
                     fontWeight: FontWeight.bold,
-                    fontSize: 20.sp,
+                    fontSize: 20.spMin,
                   ),
                   SizedBox(height: 20.h),
                   CustomTextField(
@@ -63,7 +63,7 @@ class TransactionDetailsPage2 extends StatelessWidget {
                     text: "Contact Details",
                     color: AppColors.kTextBlack,
                     fontWeight: FontWeight.bold,
-                    fontSize: 20.sp,
+                    fontSize: 20.spMin,
                   ),
                   CustomTextField(
                     fieldLabel: 'Email Address',
@@ -76,7 +76,7 @@ class TransactionDetailsPage2 extends StatelessWidget {
                     text: "Amount: ",
                     color: AppColors.kTextBlack,
                     fontWeight: FontWeight.bold,
-                    fontSize: 17.sp,
+                    fontSize: 17.spMin,
                     textAlign: TextAlign.left,
 
                   ),
@@ -106,7 +106,7 @@ class TransactionDetailsPage2 extends StatelessWidget {
                       return TransactionConfirmationDialog(
                         onConfirm: () {
                           // Your transaction code here
-                          print("Transaction Confirmed");
+                         /// print("Transaction Confirmed");
                         },
                       );
                     },
@@ -116,7 +116,7 @@ class TransactionDetailsPage2 extends StatelessWidget {
                   'Start Transaction',
                   style: GoogleFonts.poppins(
                     color: Colors.white,
-                    fontSize: 16.sp,
+                    fontSize: 16.spMin,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -196,14 +196,14 @@ class TransactionConfirmationDialog extends StatelessWidget {
             SizedBox(height: 16.h),
             TextView(
               text: "Confirm Transaction",
-                fontSize: 20.sp,
+                fontSize: 20.spMin,
                 fontWeight: FontWeight.bold,
                 color: AppColors.kTextBlack,
             ),
             SizedBox(height: 10.h),
             TextView(
               text: "Are you sure you want to proceed with this transaction?",
-                fontSize: 14.sp,
+                fontSize: 14.spMin,
                 color: Colors.black54,
               textAlign: TextAlign.center,
             ),
@@ -225,7 +225,7 @@ class TransactionConfirmationDialog extends StatelessWidget {
                       "Cancel",
                       style: GoogleFonts.poppins(
                         color: Colors.black87,
-                        fontSize: 14.sp,
+                        fontSize: 14.spMin,
                       ),
                     ),
                   ),
@@ -247,7 +247,7 @@ class TransactionConfirmationDialog extends StatelessWidget {
                       "Confirm",
                       style: GoogleFonts.poppins(
                         color: Colors.white,
-                        fontSize: 14.sp,
+                        fontSize: 14.spMin,
                       ),
                     ),
                   ),
@@ -335,7 +335,7 @@ class TransactionConfirmationDialog extends StatelessWidget {
 //                     text: "Product Details",
 //                     color: AppColors.kTextBlack,
 //                     fontWeight: FontWeight.bold,
-//                     fontSize: 20.sp,
+//                     fontSize: 20.spMin,
 //                   ),
 //                   SizedBox(height: 20.h),
 //                   CustomTextField(
@@ -355,7 +355,7 @@ class TransactionConfirmationDialog extends StatelessWidget {
 //                     text: "Contact Details",
 //                     color: AppColors.kTextBlack,
 //                     fontWeight: FontWeight.bold,
-//                     fontSize: 20.sp,
+//                     fontSize: 20.spMin,
 //                   ),
 //                   CustomTextField(
 //                     fieldLabel: 'Email Address',
@@ -368,7 +368,7 @@ class TransactionConfirmationDialog extends StatelessWidget {
 //                     text: "Amount: $_enteredAmount", // <-- live update here
 //                     color: AppColors.kTextBlack,
 //                     fontWeight: FontWeight.bold,
-//                     fontSize: 17.sp,
+//                     fontSize: 17.spMin,
 //                     textAlign: TextAlign.left,
 //                   ),
 //                 ],
@@ -395,7 +395,7 @@ class TransactionConfirmationDialog extends StatelessWidget {
 //                   'Start Transaction',
 //                   style: GoogleFonts.poppins(
 //                     color: Colors.white,
-//                     fontSize: 16.sp,
+//                     fontSize: 16.spMin,
 //                     fontWeight: FontWeight.bold,
 //                   ),
 //                 ),

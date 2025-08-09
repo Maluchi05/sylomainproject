@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:sylo/config/app_colors.dart';
 import 'package:sylo/config/app_images.dart';
 import 'package:sylo/model/local/dummy_data.dart';
-import 'package:sylo/routing/app_routing.dart';
 import 'package:sylo/src/components.dart';
+import 'package:sylo/view_model/dashboard/trx_view_model.dart';
+
+import '../../../../src/utils.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -15,9 +18,16 @@ class HomeScreen extends ConsumerStatefulWidget {
 }
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
-  RangeValues _currentRangeValues = const RangeValues(20, 80);
+
+  final TextEditingController _transactionIdController = TextEditingController();
+
+  final trxFormKey = GlobalKey<FormState>();
+  String selectedRole = 'Seller';
+
+
   @override
   Widget build(BuildContext context) {
+    var trxProvider = ref.watch(trxViewModel);
     return SafeArea(
       child: Padding(
         padding: const EdgeInsetsGeometry.all(20),
@@ -63,69 +73,87 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
               SizedBox(height: 3.h),
               const TextView(
-                text: 'No.4 Dreamland Estate, Obinze',
+                text: 'Welcome back',
                 fontSize: 15,
                 fontWeight: FontWeight.w400,
               ),
+              SizedBox(height: 30.h),
 
+              Padding(
+                padding: EdgeInsets.all(8.h),
+                child: Divider(height: 1.h),
+              ),
 
-              SizedBox(height: 24.h),
+              const TextView(
+                text: 'Create Transaction',
+                fontSize: 22,
+                fontWeight: FontWeight.w600,
+              ),
 
+              SizedBox( height: 150.h,
+                child: Column(
+                  children: [
 
-              Container(
-                padding: EdgeInsets.all(15.w),
-                height: 56.h,
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  color: AppColors.backgroundAsh,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: GestureDetector(
-                  onTap: () {
-                    navigateGoRouterPush(context, AppRouteNames.searchScreen);
-                  },
-                  child: const Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      ImageView.svg(AppImagesSvgs.searchIcon),
+                    SizedBox(height: 20.h),
+                    Row( mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        optionCard('Buyer', Icons.shopping_cart, selectedRole == 'Buyer'),
+                        optionCard('Seller', Icons.store, selectedRole == 'Seller'),
+                      ],
+                    ),
 
-                      Expanded(
-                        child: TextView(
-                          text: "Search stylist, services or products",
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          fontWeight: FontWeight.w400,
-                          fontSize: 14,
-                          color: Colors.black,
-                        ),
-                      ),
-                      ImageView.svg(AppImagesSvgs.filterIcon),
-                    ],
-                  ),
+                  ],
                 ),
               ),
 
+              SizedBox(height: 30.h),
 
-
-              SizedBox(height: 26.h),
-
-
+              Padding(
+                padding: EdgeInsets.all(8.h),
+                child: Divider(height: 1.h),
+              ),
               const TextView(
-                text: 'Our Services',
+                text: 'Join Transaction',
                 fontSize: 22,
                 fontWeight: FontWeight.w600,
               ),
               const SizedBox(height: 10),
-              //wrap Expanded with sized box and specific size as constraint
-              SizedBox(
-                height: 150.h,
-                child: Expanded(
-                  child: ListView.builder(
-                    itemBuilder: (context, index) {
-                      return serviceList();
-                    },
-                    itemCount: 7,
-                    scrollDirection: Axis.horizontal,
+              Padding(
+                padding: EdgeInsetsGeometry.all(0.r),
+                child:  Form(
+                  key: trxFormKey,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: 16),
+                      TextView( text:
+                      'Please enter the Transaction ID you received from the person you are transacting with.',
+                        textAlign: TextAlign.start, maxLines: 4,
+
+                      ),
+                      const SizedBox(height: 24),
+                      CustomTextField(fieldLabel: 'Transaction ID', hint: 'Enter transaction ID',
+                        validator: (val) => Validators().validateEmptyTextField(val),
+                        controller: _transactionIdController,),
+                      const SizedBox(height: 24),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 48,
+                        child:  DefaultButtonMain(
+                          buttonState: trxProvider.isLoadingTransactions ? ButtonState.loading : ButtonState.idle,
+                          onPressed: (){
+
+                            if (trxFormKey.currentState!.validate()) {
+                              trxProvider.findATransaction( context, _transactionIdController.text);
+                            }
+
+                          }, textColor: AppColors.kWhite,
+                          text: "Join Transaction", ),
+
+
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -133,69 +161,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
               SizedBox(height: 5.h),
 
-              Padding(
-                padding: EdgeInsets.all(8.h),
-                child: Divider(height: 1.h),
-              ),
 
-//Im guessing this is for choosing vendor distance.....ill just comment it out for now
-
-            /*
-              RangeSlider(
-                values: _currentRangeValues,
-                min: 0,
-                max: 100,
-                divisions: 10,
-                labels: RangeLabels(
-                  _currentRangeValues.start.round().toString(),
-                  _currentRangeValues.end.round().toString(),
-                ),
-                onChanged: (RangeValues values) {
-                  setState(() {
-                    _currentRangeValues = values;
-                  });
-                },
-              ),
-             */
-
-
-              const TextView(
-                text: 'Promotions',
-                fontSize: 22,
-                fontWeight: FontWeight.w600,
-              ),
-              SizedBox(height: 14.h),
-              SizedBox(
-                height: 221.h,
-                child: Expanded(
-                  child: ListView.builder(
-                    itemBuilder: (context, index) {
-                      return promotionList();
-                    },
-                    itemCount: 7,
-                    scrollDirection: Axis.horizontal,
-                  ),
-                ),
-              ),
-              SizedBox(height: 24.h),
-              const TextView(
-                text: 'Our Products',
-                fontSize: 22,
-                fontWeight: FontWeight.w600,
-              ),
-              SizedBox(height: 14.h),
-              SizedBox(
-                height: 300.h,
-                child: Expanded(
-                  child: ListView.builder(
-                    itemBuilder: (context, index) {
-                      return productList();
-                    },
-                    itemCount: 7,
-                    scrollDirection: Axis.horizontal,
-                  ),
-                ),
-              ),
             ],
           ),
         ),
@@ -203,35 +169,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
- /* Widget serviceList() {
-    return Padding(
-      padding: const EdgeInsets.only(right: 12),
-      child: Column(
-        children: [
-          Container(
-            height: 96.h,
-            width: 96.w,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              color: AppColors.backgroundAsh,
-              image: const DecorationImage(
-                image: AssetImage(AppImagesPngs.hairImage),
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
-          SizedBox(height: 8.h),
-          const TextView(
-            text: 'Buy Hair',
-            fontSize: 15,
-            fontWeight: FontWeight.w500,
-          ),
-        ],
-      ),
-    );
-  }
-
-  */
 
   Widget serviceList() {
     return Padding(
@@ -294,48 +231,52 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
-  Widget productList() {
-    return Padding(
-      padding: const EdgeInsets.only(right: 12.0),
+
+  Widget optionCard(String title, IconData icon, bool isSelected) {
+    return InkWell(
+      onTap: () {
+        setState(() {
+          selectedRole = title;
+        });
+      },
       child: Container(
-        height: 200,
-        width: 150,
-        padding: const EdgeInsets.all(8),
+        width: 190.w,
+        padding: EdgeInsets.symmetric(vertical: 20.h),
         decoration: BoxDecoration(
-          color: AppColors.backgroundAsh,
-          borderRadius: BorderRadius.circular(10),
+          color: AppColors.kPrimary1,
+          borderRadius: BorderRadius.circular(12.r),
+          border: isSelected
+              ? Border.all(color: AppColors.kPrimary1Dark, width: 2)
+              : null,
+          boxShadow: [
+            if (isSelected)
+              BoxShadow(
+                color: AppColors.kPrimary1Dark.withOpacity(0.3),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
+          ],
         ),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              height: 120,
-              width: 135,
-              decoration: BoxDecoration(
+            CircleAvatar(
+              backgroundColor:
+              isSelected ? AppColors.kPrimary1Dark : AppColors.kPrimary1,
+              child: Icon(icon, color: Colors.white),
+            ),
+            SizedBox(height: 10.h),
+            Text(
+              title,
+              style: GoogleFonts.poppins(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
-                image: const DecorationImage(
-                  image: AssetImage(AppImagesPngs.hairBand),
-                  fit: BoxFit.cover,
-                ),
+                fontSize: 16.spMin,
+                fontWeight: FontWeight.w600,
               ),
-            ),
-            SizedBox(height: 8.h),
-            const TextView(
-              text: 'Hair Band',
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
-            ),
-            SizedBox(height: 8.h),
-            const TextView(
-              text: 'Stylish hold for a neat, effortless look',
-              fontSize: 10,
-              fontWeight: FontWeight.w500,
-              maxLines: 5,
-            ),
+            )
           ],
         ),
       ),
     );
   }
+
 }

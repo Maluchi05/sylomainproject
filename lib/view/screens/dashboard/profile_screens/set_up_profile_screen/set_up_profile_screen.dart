@@ -40,7 +40,7 @@
 //
 //                   TextView(
 //                     text: TTexts.setupProfile,
-//                     fontSize: 18.sp,
+//                     fontSize: 18.spMin,
 //                     fontWeight: FontWeight.w600,
 //                   ),
 //                   SizedBox(
@@ -50,7 +50,7 @@
 //                     text: TTexts.pleaseEnterDetailsToSetup,
 //                     maxLines: 2,
 //                     color: AppColors.kSubText500,
-//                     fontSize: 16.sp,
+//                     fontSize: 16spMin,
 //                   ),
 //                   SizedBox(
 //                     height: 24.h,

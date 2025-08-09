@@ -35,7 +35,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 SizedBox(height: 32.h),
                 TextView(
                   text: TTexts.goodToSeeAgain,
-                  fontSize: 24.sp,
+                  fontSize: 24.spMin,
                   fontWeight: FontWeight.w600,
                 ),
                 SizedBox(height: 12.h),
@@ -43,7 +43,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   text: TTexts.accessYourSyloMobileAccount,
                   maxLines: 2,
                   color: AppColors.kSubText500,
-                  fontSize: 16.sp,
+                  fontSize: 16.spMin,
                 ),
                 SizedBox(height: 24.h),
                 Form(
@@ -111,7 +111,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           text: '${TTexts.dontHaveAnAccount} ',
           style: TextStyle(
             color: Theme.of(context).colorScheme.primary,
-            fontSize: 16.sp,
+            fontSize: 16.spMin,
             fontFamily: TTexts.satoshiFont,
             fontWeight: FontWeight.w400,
           ),
@@ -120,7 +120,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 text: TTexts.signUp,
                 style: TextStyle(
                   color: AppColors.kPrimary1,
-                  fontSize: 16.sp,
+                  fontSize: 16.spMin,
                   fontWeight: FontWeight.w600,
                   fontFamily: TTexts.satoshiFont,
                   decorationColor: AppColors.kPrimary1,
@@ -140,7 +140,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         text: '${TTexts.forgotPasswordText} ',
         style: TextStyle(
           color: Theme.of(context).colorScheme.primary,
-          fontSize: 16.sp,
+          fontSize: 16.spMin,
           fontFamily: TTexts.satoshiFont,
           fontWeight: FontWeight.w400,
         ),
@@ -149,7 +149,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               text: TTexts.resetIt,
               style: TextStyle(
                 color: AppColors.kPrimary1,
-                fontSize: 16.sp,
+                fontSize: 16.spMin,
                 fontWeight: FontWeight.w600,
                 fontFamily: TTexts.satoshiFont,
                 decorationColor: AppColors.kPrimary1,

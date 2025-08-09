@@ -51,7 +51,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
                   ),
                   SizedBox(height: 40.h),
-                  UserProfileCard( name: '${DummyData.firstName ?? ''} ${DummyData.lastName}', email: '${DummyData.emailAddress ?? ''}',),
+                  UserProfileCard( name: '${DummyData.firstName ?? ''} ${DummyData.lastName}', email: DummyData.emailAddress ?? '',),
                   SizedBox(height: 32.h),
 
                   // ✅ Fix: Replace Expanded with SizedBox + shrinkWrap

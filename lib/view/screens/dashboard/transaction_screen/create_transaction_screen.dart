@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sylo/config/app_colors.dart';
-import 'package:sylo/config/app_images.dart';
 import 'package:sylo/src/components.dart';
 import 'package:sylo/view/screens/dashboard/transaction_screen/transaction_details_screen.dart';
 
 
 class CreateTransactionScreen extends StatefulWidget {
-  const CreateTransactionScreen({Key? key}) : super(key: key);
+  const CreateTransactionScreen({super.key});
 
   @override
   State<CreateTransactionScreen> createState() => _CreateTransactionScreenState();
@@ -97,48 +96,11 @@ class _CreateTransactionScreenState extends State<CreateTransactionScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(height: 10.h),
-
-            //I'm commenting sections from the website but im not sure you'll like them here
-
-
-            /*Text(
-              "Create Transaction",
-              style: GoogleFonts.poppins(
-                fontSize: 20.sp,
-                fontWeight: FontWeight.bold,
-                color: const Color(0xFFD1A845),
-              ),
-            ),
-
-             */
-            SizedBox(height: 20.h),
-            /*
-            Row(
-
-              children: [
-                stepIndicator(isActive: true, number: 1),
-                Expanded(
-                  child: Row(
-                    children: [
-                      Container(height: 4.h, color: AppColors.kPrimary1),
-                      Container(height: 4.h, color: Color(0xFF1F2A38)),
-                    ],
-                  ),
-                ),
-                stepIndicator(isActive: false, number: 2),
-              ],
-            ),
-
-             */
-
-
-            SizedBox(height: 30.h),
-
             Center(
               child: TextView(
                   text: 'Im a',
                 color: AppColors.kBackgroundDark,
-                fontSize: 20.sp,
+                fontSize: 20.spMin,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -169,7 +131,7 @@ class _CreateTransactionScreenState extends State<CreateTransactionScreen> {
                   'Next',
                   style: GoogleFonts.poppins(
                     color: Colors.white,
-                    fontSize: 16.sp,
+                    fontSize: 16.spMin,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -219,7 +181,7 @@ class _CreateTransactionScreenState extends State<CreateTransactionScreen> {
               title,
               style: GoogleFonts.poppins(
                 color: Colors.white,
-                fontSize: 16.sp,
+                fontSize: 16.spMin,
                 fontWeight: FontWeight.w600,
               ),
             )
@@ -363,7 +325,7 @@ class _CreateTransactionScreenState extends ConsumerState<CreateTransactionScree
             /*Text(
               "Create Transaction",
               style: GoogleFonts.poppins(
-                fontSize: 20.sp,
+                fontSize: 20.spMin,
                 fontWeight: FontWeight.bold,
                 color: const Color(0xFFD1A845),
               ),
@@ -397,7 +359,7 @@ class _CreateTransactionScreenState extends ConsumerState<CreateTransactionScree
                 "I'm a",
                 style: GoogleFonts.poppins(
                   color: AppColors.kBackgroundDark,
-                  fontSize: 20.sp,
+                  fontSize: 20.spMin,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -494,7 +456,7 @@ class _CreateTransactionScreenState extends ConsumerState<CreateTransactionScree
               title,
               style: GoogleFonts.poppins(
                 color: Colors.white,
-                fontSize: 16.sp,
+                fontSize: 16.spMin,
                 fontWeight: FontWeight.w600,
               ),
             )

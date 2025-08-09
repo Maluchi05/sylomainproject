@@ -96,7 +96,7 @@ class DefaultButtonMain extends StatelessWidget {
                     text.toString(),
                     style: TextStyle(
                       color: textColor ?? Colors.white,
-                      fontSize: fontSize ?? 16.0.sp,
+                      fontSize: fontSize ?? 16.0.spMin,
                       fontWeight: fontWeight ?? FontWeight.w600,
                       fontFamily: fontFamily ?? TTexts.satoshiFont,
                     ),
@@ -203,7 +203,7 @@ class DefaultButtonIconMain extends StatelessWidget {
                         text.toString(),
                         style: TextStyle(
                           color: textColor ?? Colors.white,
-                          fontSize: fontSize ?? 16.0.sp,
+                          fontSize: fontSize ?? 16.0.spMin,
                           fontWeight: fontWeight ?? FontWeight.w500,
                           fontFamily: fontFamily ?? TTexts.satoshiFont,
                         ),
@@ -274,7 +274,7 @@ class DefaultDivider extends StatelessWidget {
 //           onTap: onTap,
 //           text: text,
 //           fontWeight: FontWeight.w400,
-//           fontSize: 14.sp,
+//           fontSize: 14.spMin,
 //           color: AppColors.kTextBlack,
 //           fontFamily: "Campton",
 //         ),

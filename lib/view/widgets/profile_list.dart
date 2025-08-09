@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:sylo/src/config.dart';
 import 'package:sylo/view/components/image_view.dart';
 
-import 'package:flutter_screenutil/flutter_screenutil.dart'; // For .h and .sp
+import 'package:flutter_screenutil/flutter_screenutil.dart'; // For .h and .spMin
 // Needed for Svg rendering
 // Make sure to import your ImageView and TextView if they are custom components
 
@@ -43,7 +43,7 @@ class _ProfileListState extends State<ProfileList> {
               child: Text(
                 widget.name,
                 style: TextStyle(
-                  fontSize: 14.sp,
+                  fontSize: 14.spMin,
                   fontWeight: FontWeight.w500,
                   color: Colors.black,
                 ),

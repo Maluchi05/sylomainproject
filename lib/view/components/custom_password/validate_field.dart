@@ -114,7 +114,7 @@ class PasswordValidatedFieldsState
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     var themeMode = ref.watch(themeViewModel).themeMode;
-    final myFocusNode = widget.focusNode;
+   /// final myFocusNode = widget.focusNode;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -128,7 +128,7 @@ class PasswordValidatedFieldsState
           children: [
             TextView(
               text: widget.fieldLabel,
-              fontSize: 14.sp,
+              fontSize: 14.spMin,
               fontWeight: FontWeight.w500,
               color: AppColors.kTextGray,
             ),
@@ -193,7 +193,7 @@ class PasswordValidatedFieldsState
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(widget.borderRadius),
                   borderSide: BorderSide(
-                      color: theme.primaryColor, width: widget.borderWidth!.sp),
+                      color: theme.primaryColor, width: widget.borderWidth!.spMin),
                 ),
                 errorBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(widget.borderRadius),

@@ -37,7 +37,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                   SizedBox(height: 34.h),
                   TextView(
                     text: TTexts.letsGetStarted,
-                    fontSize: 24.sp,
+                    fontSize: 24.spMin,
                     fontWeight: FontWeight.w600,
                   ),
                   SizedBox(height: 12.h),
@@ -45,7 +45,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                     text: TTexts.itsFreeStayConnected,
                     maxLines: 2,
                     color: AppColors.kSubText500,
-                    fontSize: 16.sp,
+                    fontSize: 16.spMin,
                   ),
                   SizedBox(height: 24.h),
                   Form(
@@ -185,7 +185,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
           text: '${TTexts.alreadyHaveAnAccountText} ',
           style: TextStyle(
             color: Theme.of(context).colorScheme.primary,
-            fontSize: 16.sp,
+            fontSize: 16.spMin,
             fontFamily: TTexts.satoshiFont,
             fontWeight: FontWeight.w400,
           ),
@@ -194,7 +194,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                 text: TTexts.login,
                 style: TextStyle(
                   color: AppColors.kPrimary1,
-                  fontSize: 16.sp,
+                  fontSize: 16.spMin,
                   fontWeight: FontWeight.w600,
                   fontFamily: TTexts.satoshiFont,
                   decorationColor: AppColors.kPrimary1,

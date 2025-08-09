@@ -42,7 +42,7 @@ class InfoCard extends StatelessWidget {
           TextView(
             text: titleText,
             color: AppColors.kTextBlack,
-            fontSize: 18.sp,
+            fontSize: 18.spMin,
             fontWeight: FontWeight.normal,
           ),
           SizedBox(height: 24.h),
@@ -67,14 +67,14 @@ class InfoCard extends StatelessWidget {
                         TextView(
                           text: item.labelText,
                           color: AppColors.kSubText,
-                          fontSize: 12.sp,
+                          fontSize: 12.spMin,
                           fontWeight: FontWeight.normal,
                         ),
                         SizedBox(height: 8.h),
                         TextView(
                           text: item.valueText,
                           color: AppColors.kTextBlack,
-                          fontSize: 16.sp,
+                          fontSize: 16.spMin,
                           fontWeight: FontWeight.normal,
                         ),
                       ],

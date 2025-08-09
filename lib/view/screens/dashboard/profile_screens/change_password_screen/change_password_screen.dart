@@ -42,7 +42,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
                   alignment: Alignment.topLeft,
                   child: TextView(
                     text: TTexts.changePasswordText,
-                    fontSize: 20.sp,
+                    fontSize: 20.spMin,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

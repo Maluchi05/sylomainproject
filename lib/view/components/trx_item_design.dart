@@ -40,7 +40,7 @@ class TrxItemDesign extends StatelessWidget {
               children: [
                 TextView(
                   text: UtilFunctions.formatDate(trxResponseModel.createdAt.toString()),
-                  fontSize: 14.sp,
+                  fontSize: 14.spMin,
                   fontWeight: FontWeight.w600,
                 ),
                 Container(
@@ -51,7 +51,7 @@ class TrxItemDesign extends StatelessWidget {
                   ),
                   child: TextView(
                     text: UtilFunctions.capitalizeAllWord( trxResponseModel.status.toString()),
-                    fontSize: 12.sp,
+                    fontSize: 12.spMin,
                     fontWeight: FontWeight.w600,
                     color: getStatusColor()
                   ),
@@ -84,19 +84,19 @@ class TrxItemDesign extends StatelessWidget {
                   children: [
                     TextView(
                       text:  trxResponseModel.productDetails!.description.toString(),
-                      fontSize: 16.sp,
+                      fontSize: 16.spMin,
                       fontWeight: FontWeight.w600,
                     ),
                     SizedBox(height: 4.h),
                     // TextView(
                     //   text: '$bookings booked',
-                    //   fontSize: 14.sp,
+                    //   fontSize: 14.spMin,
                     //   color: Colors.grey,
                     // ),
                     // SizedBox(height: 2.h),
                     TextView(
                       text: 'Service ID: ${ trxResponseModel.id!.toString()}',
-                      fontSize: 14.sp,
+                      fontSize: 14.spMin,
                       color: Colors.grey,
                     ),
                   ],
@@ -167,10 +167,10 @@ class TrxItemDesign extends StatelessWidget {
                     text: trxResponseModel.productDetails!.description.toString(),
                     maxLines: 1,
                     textOverflow: TextOverflow.ellipsis,
-                    fontSize: 12.sp, fontWeight: FontWeight.w500
+                    fontSize: 12.spMin, fontWeight: FontWeight.w500
                 ),
                 TextView( text:  UtilFunctions.formatDate(trxResponseModel.createdAt.toString()),
-                  fontSize: 12.sp,  fontWeight: FontWeight.w500, color: Colors.grey,
+                  fontSize: 12.spMin,  fontWeight: FontWeight.w500, color: Colors.grey,
                 ),
               ],
             ),
@@ -179,10 +179,10 @@ class TrxItemDesign extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 TextView( text: 'NGN ${UtilFunctions.formatAmount(double.parse(trxResponseModel.paymentAmount != null ? trxResponseModel.paymentAmount.toString() : '0'))}',
-                    fontSize: 12.sp, fontWeight: FontWeight.bold
+                    fontSize: 12.spMin, fontWeight: FontWeight.bold
                 ),
                 TextView( text:  UtilFunctions.capitalizeAllWord(trxResponseModel.userRole.toString()),
-                  fontSize: 12.sp,
+                  fontSize: 12.spMin,
                   fontWeight: FontWeight.w500,  color:  getColour(
                       trxResponseModel.buyerConfirmed.toString().toLowerCase()),
                 ),

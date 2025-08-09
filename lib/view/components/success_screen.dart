@@ -59,14 +59,14 @@ class _SuccessScreenState extends ConsumerState<SuccessScreen> {
                       SizedBox(height: 32.h),
                       TextView(
                         text: widget.title,
-                        fontSize: 20.sp,
+                        fontSize: 20.spMin,
                         fontWeight: FontWeight.w600,
                       ),
                       SizedBox(height: 8.h),
                       TextView(
                         text: widget.subTitle,
                         color: AppColors.kTextGray,
-                        fontSize: 14.sp,
+                        fontSize: 14.spMin,
                         maxLines: 4,
                         textAlign: TextAlign.center,
                       ),

@@ -126,8 +126,8 @@ class _KycSetUpScreenState extends ConsumerState<KycSetUpScreen> {
                 },
                 items: documentTypes
                     .map((doc) => DropdownMenuItem(
-                  child: TextView( text:doc),
                   value: doc,
+                  child: TextView( text:doc),
                 ))
                     .toList(),
                 decoration: InputDecoration(

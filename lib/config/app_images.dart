@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 
 ///PNG IMAGES
 class AppImagesPngs {
@@ -125,10 +124,10 @@ class AppImagesSvgs {
 
 
 }
-
-class AppIcons {
-  static const WalletIcon = Icon(Icons.wallet, size: 24,);
-  static const SecurityIcon = Icon(Icons.security, size: 24,);
-  static const PrivacyIcon = Icon(Icons.privacy_tip, size: 24,);
-
-}
+//
+// class AppIcons {
+//   static const WalletIcon = Icon(Icons.wallet, size: 24,);
+//   static const SecurityIcon = Icon(Icons.security, size: 24,);
+//   static const PrivacyIcon = Icon(Icons.privacy_tip, size: 24,);
+//
+// }

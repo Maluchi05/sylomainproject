@@ -27,18 +27,9 @@ class AppRouting {
           return DashBoardScreen( currentIndex:  currentIndex,);
         },
       ),
-      // GoRoute(
-      //   path: AppRouteNames.welcomeScreen,
-      //   builder: (context, state) => const WelcomeScreen(),
-      // ),
       GoRoute(
         path: AppRouteNames.changePasswordScreen,
         builder: (context, state) => const ChangePasswordScreen(),
-      ),
-
-      GoRoute(
-        path: AppRouteNames.userDetailsScreen,
-        builder: (context, state) => const UserDetailsScreen(),
       ),
       GoRoute(
         path: AppRouteNames.resetPasswordScreen,
@@ -49,21 +40,6 @@ class AppRouting {
         path: AppRouteNames.recoverPasswordScreen,
         builder: (context, state) => const RecoverPasswordScreen(),
       ),
-      // GoRoute(
-      //   path: AppRouteNames.createNewPasswordScreen,
-      //   builder: (context, state) => const CreatePasswordScreen(),
-      // ),
-
-      GoRoute(
-        path: AppRouteNames.searchScreen,
-        builder: (context, state) => const SearchScreen(),
-      ),
-
-
-      // GoRoute(
-      //   path: AppRouteNames.createNewPasswordScreen,
-      //   builder: (context, state) => const ResetPasswordScreen(),
-      // ),
       GoRoute(
         path: AppRouteNames.loginScreen,
         builder: (context, state) => const LoginScreen(),
@@ -126,20 +102,12 @@ class AppRouting {
         builder: (context, state) => const ProfileScreen(),
       ),
 
-         GoRoute(
-        path: AppRouteNames.savedItems,
-        builder: (context, state) => const SavedItems(),
-      ),
 
       GoRoute(
         path: AppRouteNames.customerSupportScreen,
         builder: (context, state) => const CustomerSupportScreen(),
       ),
 
-      GoRoute(
-        path: AppRouteNames.termsAndConditions,
-        builder: (context, state) => const TermsAndConditions(),
-      ),
 
          GoRoute(
         path: AppRouteNames.walletScreen,

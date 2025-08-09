@@ -33,7 +33,7 @@ class CustomAlerts {
                       children: [
                         TextView(
                           text: TTexts.selectFormatText,
-                          fontSize: 16.sp,
+                          fontSize: 16.spMin,
                           fontWeight: FontWeight.w700,
                         ),
                         SizedBox(
@@ -92,7 +92,7 @@ class CustomAlerts {
             ),
             TextView(
               text: title,
-              fontSize: 14.sp,
+              fontSize: 14.spMin,
               fontWeight: FontWeight.w500,
             ),
           ],
@@ -188,13 +188,13 @@ class CustomAlerts {
           title: Center(
             child: TextView(
               text: TTexts.exitAppText,
-              fontSize: 16.sp,
+              fontSize: 16.spMin,
               fontWeight: FontWeight.w600,
             ),
           ),
           content: TextView(
             text: TTexts.exitAppConfirmationText,
-            fontSize: 14.sp,
+            fontSize: 14.spMin,
             maxLines: 3,
             textAlign: TextAlign.center,
             fontWeight: FontWeight.w500,
@@ -254,7 +254,7 @@ class CustomAlerts {
           // title: Center(
           //   child: TextView(
           //     text: '',
-          //     fontSize: 16.sp,
+          //     fontSize: 16.spMin,
           //     fontWeight: FontWeight.w600,
           //   ),
           // ),
@@ -262,7 +262,7 @@ class CustomAlerts {
             padding:  EdgeInsets.only(top: 15.h),
             child: TextView(
               text: TTexts.loginBeforeUsingThisOption,
-              fontSize: 14.sp,
+              fontSize: 14.spMin,
               maxLines: 3,
               textAlign: TextAlign.center,
               fontWeight: FontWeight.w600,
@@ -354,7 +354,7 @@ class CustomAlerts {
                                 child: TextView(
                                   text: TTexts.closeText,
                                   fontWeight: FontWeight.w500,
-                                  fontSize: 12.sp,
+                                  fontSize: 12.spMin,
                                 )),
                           ],
                         ),
@@ -428,7 +428,7 @@ class CustomAlerts {
   //                               child: TextView(
   //                                 text: TTexts.closeText,
   //                                 fontWeight: FontWeight.w500,
-  //                                 fontSize: 12.sp,
+  //                                 fontSize: 12.spMin,
   //                               )),
   //                           // InkWell(
   //                           //   onTap: () {
@@ -452,7 +452,7 @@ class CustomAlerts {
   //                           //     child: TextView(
   //                           //       text: closeText,
   //                           //       fontWeight: FontWeight.w500,
-  //                           //       fontSize: 12.sp,
+  //                           //       fontSize: 12.spMin,
   //                           //     )),
   //                         ],
   //                       ),
@@ -502,13 +502,13 @@ class CustomAlerts {
                     SizedBox(height: 15.h),
                     TextView(
                       text: title,
-                      fontSize: 16.sp,
+                      fontSize: 16.spMin,
                       fontWeight: FontWeight.w600,
                     ),
                     SizedBox(height: 4.h),
                     TextView(
                       text: subTitle,
-                      fontSize: 14.sp,
+                      fontSize: 14.spMin,
                       fontWeight: FontWeight.w400,
                       maxLines: 3,
                       textAlign: TextAlign.center,
@@ -566,13 +566,13 @@ class CustomAlerts {
                       SizedBox(height: 15.h),
                       TextView(
                         text: title,
-                        fontSize: 16.sp,
+                        fontSize: 16.spMin,
                         fontWeight: FontWeight.w600,
                       ),
                       SizedBox(height: 4.h),
                       TextView(
                         text: subTitle,
-                        fontSize: 14.sp,
+                        fontSize: 14.spMin,
                         fontWeight: FontWeight.w400,
                         maxLines: 3,
                         textAlign: TextAlign.center,
@@ -625,7 +625,7 @@ class CustomAlerts {
   //                       Center(
   //                         child: TextView(
   //                           text: 'Enter Transaction  Pin',
-  //                           fontSize: 16.sp,
+  //                           fontSize: 16.spMin,
   //                           fontWeight: FontWeight.w700,
   //                         ),
   //                       ),
@@ -728,7 +728,7 @@ class CustomAlerts {
   //             text.toString(),
   //             style: TextStyle(
   //               color: Colors.white,
-  //               fontSize: 16.0.sp,
+  //               fontSize: 16.0.spMin,
   //               fontWeight: FontWeight.w500,
   //               fontFamily: 'Campton',
   //             ),
@@ -765,7 +765,7 @@ class CustomAlerts {
   //             text.toString(),
   //             style: TextStyle(
   //               color: textColor ?? Colors.white,
-  //               fontSize: 16.0.sp,
+  //               fontSize: 16.0.spMin,
   //               fontWeight: FontWeight.w500,
   //               fontFamily: 'Campton',
   //             ),

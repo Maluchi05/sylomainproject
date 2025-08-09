@@ -54,13 +54,13 @@ class _WalletScreenState extends State<WalletScreen> {
                 children: [
                   TextView(
                     text: 'Total Balance',
-                      fontSize: 14.sp,
+                      fontSize: 14.spMin,
                       color: Colors.grey.shade600,
                   ),
                   SizedBox(height: 8.h),
                   TextView(
                     text: '\$12,450.75',
-                      fontSize: 32.sp,
+                      fontSize: 32.spMin,
                       fontWeight: FontWeight.bold,
                       color: Colors.black87,
                   ),
@@ -90,7 +90,7 @@ class _WalletScreenState extends State<WalletScreen> {
             // Section Title
             TextView(
               text: 'Recent Transactions',
-                fontSize: 16.sp,
+                fontSize: 16.spMin,
                 fontWeight: FontWeight.w600,
                 color: Colors.black87,
             ),
@@ -127,13 +127,13 @@ class _WalletScreenState extends State<WalletScreen> {
               color: AppColors.backgroundAsh,//const Color(0xFFECEFFC),
               borderRadius: BorderRadius.circular(16.r),
             ),
-            child: Icon(icon, color: const Color(0xFF475AD7), size: 24.sp),
+            child: Icon(icon, color: const Color(0xFF475AD7), size: 24.spMin),
           ),
           SizedBox(height: 8.h),
           Text(
             label,
             style: GoogleFonts.poppins(
-              fontSize: 12.sp,
+              fontSize: 12.spMin,
               color: Colors.black87,
             ),
           )
@@ -175,13 +175,13 @@ class _WalletScreenState extends State<WalletScreen> {
               children: [
                 TextView(
                   text: title,
-                    fontSize : 14.sp,
+                    fontSize : 14.spMin,
                     fontWeight: FontWeight.w500,
                     color: Colors.black87,
                   ),
                 TextView(
                   text: date,
-                    fontSize: 12.sp,
+                    fontSize: 12.spMin,
                     color: Colors.grey.shade600,
                 ),
               ],
@@ -189,7 +189,7 @@ class _WalletScreenState extends State<WalletScreen> {
           ),
           TextView(
            text: amount,
-              fontSize: 14.sp,
+              fontSize: 14.spMin,
               fontWeight: FontWeight.bold,
               color: isCredit ? Colors.green : Colors.red,
           ),

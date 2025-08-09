@@ -7,7 +7,6 @@ import 'package:intl/intl.dart';
 import 'package:sylo/config/app_colors.dart';
 import 'package:sylo/model/response/transaction_history_response.dart';
 import 'package:sylo/src/components.dart';
-import 'package:sylo/utils/custom_print.dart';
 import 'package:sylo/utils/enums.dart';
 import 'package:sylo/view_model/dashboard/trx_view_model.dart';
 class TransactionHistoryDetailsCard extends ConsumerWidget {
@@ -68,7 +67,7 @@ class TransactionHistoryDetailsCard extends ConsumerWidget {
               children: [
                 trxResponseModel.participants!.isNotEmpty
                     ? TextView( text:
-                  "${trxResponseModel.participants!.first.firstName.toString() ?? ''} ${trxResponseModel.participants?.first.lastName.toString() ?? ""}",
+                  "${trxResponseModel.participants!.first.firstName.toString()} ${trxResponseModel.participants?.first.lastName.toString() ?? ""}",
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                 ) : TextView(text: "No Participant"),
