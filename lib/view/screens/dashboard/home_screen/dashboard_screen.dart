@@ -101,36 +101,30 @@ class _DashBoardScreenState extends ConsumerState<DashBoardScreen> {
                   ),
                   label: TTexts.homeText,
                 ),
+
                 BottomNavigationBarItem(
                   icon: _buildIcon(
                     dashProvider.currentIndex == 1
-                        ? AppImagesPngs.walletIconSelectedPng
-                        : AppImagesPngs.walletIconPng,
-                    fallback: Icons.account_balance_wallet,
-                  ),
-                  label: "Transactions",
-                ),
-                // BottomNavigationBarItem(
-                //   icon: _buildIcon(
-                //     dashProvider.currentIndex == 2
-                //         ? AppImagesPngs.rewardIconSelected
-                //         : AppImagesPngs.rewardIcon,
-                //     fallback: Icons.card_giftcard,
-                //   ),
-                //   label: "Create",
-                // ),
-                BottomNavigationBarItem(
-                  icon: _buildIcon(
-                    dashProvider.currentIndex == 3
                         ? AppImagesPngs.cardIconSelectedPng
                         : AppImagesPngs.cardIconPng,
                     fallback: Icons.credit_card,
                   ),
-                  label: "History",
+                  label: "Transaction",
+                ),
+
+
+                BottomNavigationBarItem(
+                  icon: _buildIcon(
+                    dashProvider.currentIndex == 2
+                        ? AppImagesPngs.walletIconSelectedPng
+                        : AppImagesPngs.walletIconPng,
+                    fallback: Icons.account_balance_wallet,
+                  ),
+                  label: "Wallet",
                 ),
                 BottomNavigationBarItem(
                   icon: _buildIcon(
-                    dashProvider.currentIndex == 4
+                    dashProvider.currentIndex == 3
                         ? AppImagesPngs.historySelectedIconPng
                         : AppImagesPngs.historyIconPng,
                     fallback: Icons.person,

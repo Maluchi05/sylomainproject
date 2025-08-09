@@ -265,7 +265,7 @@ class TrxViewModel extends ChangeNotifier {
             notifyListeners();
 
             context.go(AppRouteNames.dashboardScreen, extra: {
-              "currentIndex" : 3
+              "currentIndex" : 1
             });
           }
         }
@@ -378,7 +378,7 @@ class TrxViewModel extends ChangeNotifier {
             notifyListeners();
 
             context.go(AppRouteNames.dashboardScreen, extra: {
-              "currentIndex" : 3
+              "currentIndex" : 1
             });
 
 
