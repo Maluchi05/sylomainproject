@@ -62,6 +62,12 @@ class TransactionBackend extends ApiService {
         headers: apiHeaderWithToken());
   }
 
+  Future<dynamic> fetchATransaction(
+      {required String transactionId}) async {
+    return getMth(fetchATransactionUri(transactionId: transactionId),
+        headers: apiHeaderWithToken());
+  }
+
   Future<dynamic> completeTransaction(
       {required String transactionId}) async {
     return postMth(

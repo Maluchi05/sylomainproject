@@ -21,7 +21,11 @@ class AppRouting {
       ),
       GoRoute(
         path: AppRouteNames.dashboardScreen,
-        builder: (context, state) => const DashBoardScreen(),
+        builder: (context, state) {
+          final extra = state.extra as Map<dynamic, dynamic>?;
+          final int currentIndex = extra?['currentIndex'] ?? 0;
+          return DashBoardScreen( currentIndex:  currentIndex,);
+        },
       ),
       // GoRoute(
       //   path: AppRouteNames.welcomeScreen,

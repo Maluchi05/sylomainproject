@@ -12,9 +12,6 @@ final dashboardViewModel =
 
 class DashboardViewModel extends ChangeNotifier {
   int _currentIndex = 0;
-  int? _exchangeCurrentIndex = 0;
-
-  int get exchangeCurrentIndex => _exchangeCurrentIndex!;
   bool isObscure = false;
   int get currentIndex => _currentIndex;
   String? country, state, locality,subLocality, latitude,longitude, formattedLocation, name, street;
@@ -24,11 +21,7 @@ class DashboardViewModel extends ChangeNotifier {
     notifyListeners();
     // getDeviceLocation();
   }
-  setExchangePageIndex({int? selectedPageIndex}) {
-    _exchangeCurrentIndex = selectedPageIndex ?? 0;
-    notifyListeners();
-    // getDeviceLocation();
-  }
+
 
   loadDashboardAmountPreference() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();

@@ -230,7 +230,9 @@ class AuthViewModel extends ChangeNotifier {
             await saveUserPassword(_loginPwdController.text);
             await getUserPassword();
             notifyListeners();
-            context.go(AppRouteNames.dashboardScreen);
+            context.go(AppRouteNames.dashboardScreen, extra: {
+              "currentIndex" : 0
+            });
           }
         }
       }).whenComplete(() {
@@ -421,7 +423,9 @@ class AuthViewModel extends ChangeNotifier {
               await getAccessToken();
               await saveAppTme();
               notifyListeners();
-              context.go(AppRouteNames.dashboardScreen);
+              context.go(AppRouteNames.dashboardScreen, extra: {
+                "currentIndex" : 0
+              });
             }
 
 

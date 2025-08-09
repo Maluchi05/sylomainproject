@@ -3,12 +3,13 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sylo/config/app_strings.dart';
 import 'package:sylo/model/response/transaction_history_response.dart';
 import 'package:sylo/repository/backend/transaction_backend.dart';
+import 'package:sylo/routing/app_routing.dart';
 
 import 'package:sylo/src/utils.dart';
 
+import '../../src/config.dart';
 import '../../src/screens.dart';
 
 final trxViewModel =
@@ -133,6 +134,57 @@ class TrxViewModel extends ChangeNotifier {
 */
 
 
+  Future <void> findATransaction(context, String transactionId) async {
+    isLoadingTransactions = true;
+    notifyListeners();
+
+    try {
+      await transactionService
+          .fetchATransaction(transactionId: transactionId)
+          .then((value) async {
+        if (value != null) {
+          final decodedResponse = jsonDecode(value.toString());
+         /// final decodedResponse = value;
+          if (decodedResponse['success'].toString() == 'true') {
+            // _kycResponseModel = KycResponseModel.fromJson(decodedResponse);
+           /// showToast(msg: decodedResponse['message'].toString() , isError: false);
+            ///notifyListeners();
+
+            showDialog(
+              context: context,
+              builder: (BuildContext context) {
+                return AlertDialog(
+                  backgroundColor: AppColors.kWhite,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  contentPadding: const EdgeInsets.all(24),
+                  content: TransactionPreview(
+                    creator: "${decodedResponse['data']['userId']['firstName']} ${decodedResponse['data']['userId']['lastName']}",
+                    transactionId: transactionId,
+                    description:  decodedResponse['data']['productDetails']['description'].toString(),
+                    price: double.parse( decodedResponse['data']['paymentAmount'].toString()),) ,
+                );
+              },
+            );
+          }
+        }
+      }).whenComplete(() {
+        isLoadingTransactions = false;
+        notifyListeners();
+
+      });
+    } catch (e, s) {
+      isLoadingTransactions = false;
+      notifyListeners();
+      // showToast(
+      //   msg: TTexts.somethingWentWrong,
+      //   isError: true,
+      // );
+      logger
+        ..i(TTexts.checkErrorLogs)
+        ..e(s);
+    }
+  }
+
 
 
 
@@ -145,15 +197,17 @@ class TrxViewModel extends ChangeNotifier {
           .joinTransaction(transactionId: transactionId)
           .then((value) async {
         if (value != null) {
-          final decodedResponse = jsonDecode(value.toString());
+
+          //final decodedResponse = jsonDecode(value.toString());
+          final decodedResponse = value;
           if (decodedResponse['success'].toString() == 'true') {
             // _kycResponseModel = KycResponseModel.fromJson(decodedResponse);
-            showToast(msg: decodedResponse['status'].toString() , isError: false);
+            showToast(msg: decodedResponse['data']['message'].toString() , isError: false);
             notifyListeners();
 
-            TransactionHistoryScreenState().
-            showTransactionPreviewDialog(context, creator: '', description: '', price: 00, transactionId: '');
-
+            context.go(AppRouteNames.dashboardScreen, extra: {
+              "currentIndex" : 3
+            });
           }
         }
       }).whenComplete(() {
@@ -248,8 +302,8 @@ class TrxViewModel extends ChangeNotifier {
 
 
 
-  Future <void> rejectATransaction(String transactionId) async {
-    isLoadingTransactions = true;
+  Future <void> rejectATransaction(context, String transactionId) async {
+    isLoadingTransactionUpdate = true;
     notifyListeners();
 
     try {
@@ -257,21 +311,27 @@ class TrxViewModel extends ChangeNotifier {
           .rejectTransaction(transactionId: transactionId)
           .then((value) async {
         if (value != null) {
-          final decodedResponse = jsonDecode(value.toString());
+          //final decodedResponse = jsonDecode(value.toString());
+          final decodedResponse = value;
           if (decodedResponse['success'].toString() == 'true') {
             // _kycResponseModel = KycResponseModel.fromJson(decodedResponse);
-            showToast(msg: decodedResponse['status'].toString() , isError: false);
+            showToast(msg: decodedResponse['message'].toString() , isError: false);
             notifyListeners();
+
+            context.go(AppRouteNames.dashboardScreen, extra: {
+              "currentIndex" : 3
+            });
+
 
           }
         }
       }).whenComplete(() {
-        isLoadingTransactions = false;
+        isLoadingTransactionUpdate = false;
         notifyListeners();
 
       });
     } catch (e, s) {
-      isLoadingTransactions = false;
+      isLoadingTransactionUpdate = false;
       notifyListeners();
       // showToast(
       //   msg: TTexts.somethingWentWrong,

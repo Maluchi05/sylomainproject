@@ -208,6 +208,12 @@ class ApiConstants {
       host: host,
       path: '$api/transactions/cancel/$transactionId');
 
+
+  Uri fetchATransactionUri({required String transactionId}) => Uri(
+      scheme: scheme,
+      host: host,
+      path: '$api/transactions/$transactionId');
+
   Uri updatePaymentAmountUri({required String transactionId}) => Uri(
       scheme: scheme,
       host: host,

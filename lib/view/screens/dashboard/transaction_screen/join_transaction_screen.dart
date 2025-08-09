@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sylo/src/config.dart';
-import 'package:sylo/view/components/app_bars.dart';
 import 'package:sylo/view/components/page_headerc.dart';
 import 'package:sylo/view_model/dashboard/trx_view_model.dart';
 
@@ -75,8 +74,7 @@ class TransactionHistoryScreenState extends ConsumerState<JoinTransactionScreen>
                     onPressed: (){
 
                       if (trxFormKey.currentState!.validate()) {
-                        trxProvider.joinATransaction( context, _transactionIdController.text).then((val){
-                        });
+                        trxProvider.findATransaction( context, _transactionIdController.text);
                       }
 
                     }, textColor: AppColors.kWhite,
@@ -101,101 +99,80 @@ class TransactionHistoryScreenState extends ConsumerState<JoinTransactionScreen>
     required double price,
   }) {
 
-    var trxProvider = ref.watch(trxViewModel);
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          contentPadding: const EdgeInsets.all(24),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Transaction Preview',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18,
-                  color: Colors.white,
-                ),
-              ),
-              const SizedBox(height: 24),
-              _buildRow('Creator:', creator),
-              const SizedBox(height: 16),
-              _buildRow('Description:', description),
-              const SizedBox(height: 16),
-              _buildRow('Price:', '₦${price.toStringAsFixed(2)}'),
-              const SizedBox(height: 32),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  DefaultButtonMain(
-                    width: 150.w,
-                    buttonState: trxProvider.isLoadingTransactions ? ButtonState.loading : ButtonState.idle,
-                    onPressed: (){
-                      trxProvider.joinATransaction( context, _transactionIdController.text).then((val){
-                      });
-                    }, textColor: AppColors.kWhite,
-                    borderColor:  AppColors.kGreen,  color: AppColors.kGreen,
-                    text: "Accept", ),
-                  const SizedBox(width: 12),
 
-                  DefaultButtonMain(
-                    width: 150.w,
-                    buttonState: trxProvider.isLoadingTransactionUpdate ? ButtonState.loading : ButtonState.idle,
-                    onPressed: (){
-                      trxProvider.acceptAndUpdateATransaction(transactionId: transactionId, description: description, price: price.toString() ).then((val){
-                      });
-                    }, textColor: AppColors.kWhite,
-                    borderColor:  AppColors.kGreen,  color: AppColors.kGreen,
-                    text: "Accept", ),
-
-                  DefaultButtonMain(
-                    width: 150.w,
-                    buttonState: trxProvider.isLoadingTransactions ? ButtonState.loading : ButtonState.idle,
-                    onPressed: (){
-                      trxProvider.rejectATransaction(transactionId).then((val){
-                      });
-                    }, textColor: AppColors.kWhite,
-                    borderColor:  AppColors.kRed,  color: AppColors.kRed,
-                    text: "Reject", ),
-                ],
-              )
-            ],
-          ),
-        );
-      },
-    );
   }
 
-  Widget _buildRow(String label, String value) {
+}
+
+
+class TransactionPreview extends ConsumerWidget {
+  final String creator;
+  final String transactionId;
+  final String description;
+  final double price;
+
+  const TransactionPreview({super.key, required this.creator, required this.transactionId, required this.description, required this.price});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    var trxProvider = ref.watch(trxViewModel);
     return Column(
+      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: TextStyle(
-            color: Colors.white70,
-            fontWeight: FontWeight.w600,
-            fontSize: 14,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          value,
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 15,
-          ),
-        ),
+       TextView( text: 'Transaction Preview', fontWeight: FontWeight.bold, fontSize: 18,),
+        const SizedBox(height: 24),
+        _buildRow('Creator:', creator),
+        const SizedBox(height: 16),
+        _buildRow('Description:', description),
+        const SizedBox(height: 16),
+        _buildRow('Price:', 'NGN ${price.toStringAsFixed(2)}'),
+        const SizedBox(height: 32),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            DefaultButtonMain(
+              width: 145.w,
+              buttonState: trxProvider.isLoadingTransactions ? ButtonState.loading : ButtonState.idle,
+              onPressed: (){
+                trxProvider.joinATransaction( context, transactionId).then((val){
+                });
+              }, textColor: AppColors.kWhite,
+              borderColor:  AppColors.kGreen,  color: AppColors.kGreen,
+              text: "Accept", ),
+            const SizedBox(width: 12),
+
+            DefaultButtonMain(
+              width: 145.w,
+              buttonState: trxProvider.isLoadingTransactionUpdate? ButtonState.loading : ButtonState.idle,
+              onPressed: (){
+                trxProvider.rejectATransaction(context, transactionId).then((val){
+                });
+              }, textColor: AppColors.kWhite,
+              borderColor:  AppColors.kRed,  color: AppColors.kRed,
+              text: "Reject", ),
+          ],
+        )
       ],
     );
   }
 
 
 
-
+  Widget _buildRow(String label, String value) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+       TextView( text:
+          label,  fontWeight: FontWeight.w600,
+         fontSize: 14,
+        ),
+        const SizedBox(height: 4),
+       TextView( text: value,   fontSize: 15,
+        ),
+      ],
+    );
+  }
 
 
 }

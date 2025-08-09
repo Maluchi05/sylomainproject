@@ -6,6 +6,8 @@ import 'dart:developer';
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:restart_app/restart_app.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sylo/repository/exceptions/custom_exception.dart';
 import 'package:sylo/repository/network/api_constants.dart';
 import 'package:sylo/src/utils.dart';
@@ -55,6 +57,7 @@ class ApiService extends ApiConstants with RetryFunc {
             error.response!.data['error'] ?? "Something went wrong"),
         isError: true,
       );
+      return _dioResponse(error.response!, canShowToast: canShowToast);
     } on FormatException catch (error) {
       logger.e('FormatException: ${error.message}');
       showToast(
@@ -514,17 +517,25 @@ class ApiService extends ApiConstants with RetryFunc {
         throw BadRequestException(response.data.toString());
       case 401:
 
-        ///* This is a catch block for when the server returns a 401 unauthorised error.
+      ///* This is a catch block for when the server returns a 401 unauthorised error.
         logger.e(response.statusCode);
         logger.e(response.data);
-        if (canShowToast) {
-          responseJson = json.decode(response.data.toString());
-          status = responseJson['status'] as String;
-          message = responseJson['error'];
-          if (message != null) {
-            showToast(msg: '$status\n$message', isError: true);
-          }
+        showToast(msg: "Session Expired, re-logging you in", isError: true);
+        try {
+          SharedPreferences prefs =
+          await SharedPreferences.getInstance();
+          // await prefs.remove('Email');
+          // await prefs.remove('Password');
+          await prefs.remove('accessToken');
+          /// await prefs.remove('firstTimeOnApp');
+          //  await prefs.clear();
+          await Future.delayed(const Duration(seconds: 5));
+          await Restart.restartApp();
+
+        } catch (e) {
+          logger.e(e);
         }
+
 
         /// This code block is attempting to delete all the boxes (key-value pairs) stored in the shared
         /// then restart the app

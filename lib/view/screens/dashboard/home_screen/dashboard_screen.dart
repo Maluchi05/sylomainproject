@@ -10,14 +10,15 @@ import 'package:sylo/view/screens/dashboard/transaction_screen/create_transactio
 
 
 class DashBoardScreen extends ConsumerStatefulWidget {
-  final int? currentIndex;
-  const DashBoardScreen({super.key, this.currentIndex});
+  final int currentIndex;
+  const DashBoardScreen({super.key, required this.currentIndex});
 
   @override
   ConsumerState<DashBoardScreen> createState() => _DashBoardScreenState();
 }
 
 class _DashBoardScreenState extends ConsumerState<DashBoardScreen> {
+
   List<Widget> dashboardPages = [
     const HomeScreen(),
     const CreateTransactionScreen(),
@@ -26,14 +27,21 @@ class _DashBoardScreenState extends ConsumerState<DashBoardScreen> {
     const ProfileScreen(),
   ];
 
+  // @override
+  // void didChangeDependencies() async {
+  //   Future.microtask(() async {
+  //     await ref.read(dashboardViewModel).setPageIndex(selectedPageIndex: widget.currentIndex ?? 0);
+  //   });
+  //   super.didChangeDependencies();
+  // }
+
+
   @override
-  void didChangeDependencies() async {
+  void initState() {
     Future.microtask(() async {
-      await ref
-          .read(dashboardViewModel)
-          .setPageIndex(selectedPageIndex: widget.currentIndex ?? 0);
+      await ref.read(dashboardViewModel).setPageIndex(selectedPageIndex: widget.currentIndex ?? 0);
     });
-    super.didChangeDependencies();
+    super.initState();
   }
 
   @override

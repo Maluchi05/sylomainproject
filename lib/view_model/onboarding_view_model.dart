@@ -55,7 +55,9 @@ class OnboardingViewModel extends ChangeNotifier {
                 if (value != null) {
                   // DummyData.username = value.data!.firstName.toString();
                   // DummyData.lastname = value.data!.lastName.toString();
-                 await navigateGoRouterReplace(context, AppRouteNames.dashboardScreen);
+                  context.go(AppRouteNames.dashboardScreen, extra: {
+                    "currentIndex" : 0
+                  });
 
                   // await navigateReplace(context, const DashBoardScreen());
                 } else {

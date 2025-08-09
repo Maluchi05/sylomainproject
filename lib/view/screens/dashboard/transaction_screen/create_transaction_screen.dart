@@ -181,25 +181,6 @@ class _CreateTransactionScreenState extends State<CreateTransactionScreen> {
       ),
     );
   }
-/*
-  Widget stepIndicator({required bool isActive, required int number}) {
-    return Container(
-      padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
-        color: isActive ? const Color(0xFFD1A845) : const Color(0xFF1F2A38),
-        shape: BoxShape.circle,
-      ),
-      child: Text(
-        '$number',
-        style: GoogleFonts.poppins(
-          color: Colors.white,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-    );
-  }
-
- */
 
   Widget optionCard(String title, IconData icon, bool isSelected) {
     return InkWell(

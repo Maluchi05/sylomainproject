@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:sylo/routing/app_routing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -78,7 +79,9 @@ class _SuccessScreenState extends ConsumerState<SuccessScreen> {
                     DefaultButtonMain(
                       text: TTexts.closeText,
                       onPressed: () {
-                        navigateGoRouterReplace(context, AppRouteNames.dashboardScreen);
+                        context.go(AppRouteNames.dashboardScreen, extra: {
+                          "currentIndex" : 0
+                        });
                       },
                       // buttonState: ButtonState.disabled,
                     ),
