@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:sylo/config/app_colors.dart';
 import 'package:sylo/config/app_images.dart';
 import 'package:sylo/src/components.dart';
+import 'package:sylo/view/screens/dashboard/transaction_screen/transaction_details_screen.dart';
 
 
 class CreateTransactionScreen extends StatefulWidget {
@@ -21,7 +22,7 @@ class _CreateTransactionScreenState extends State<CreateTransactionScreen> {
    // ScreenUtil.init(context, designSize: const Size(375, 812));
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFFFFFF),//const Color(0xFF0C1B2A),
+      backgroundColor: AppColors.kWhite,//const Color(0xFF0C1B2A),
       /*appBar: AppBar(
         backgroundColor: const Color(0xFFFFFFFF),//const Color(0xFF0C1B2A),
         elevation: 0,
@@ -85,12 +86,11 @@ class _CreateTransactionScreenState extends State<CreateTransactionScreen> {
           bottom: PreferredSize(
             preferredSize: const Size.fromHeight(8),
             child: Container(
-              height: 8,
+              height: 12,
               color: const Color(0xFFF6F8FA), // Your separator color
             ),
           ),
           text: "Create Transactions"),
-
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 20.w),
         child: Column(
@@ -133,16 +133,16 @@ class _CreateTransactionScreenState extends State<CreateTransactionScreen> {
 
 
             SizedBox(height: 30.h),
+
             Center(
-              child: Text(
-                "I'm a",
-                style: GoogleFonts.poppins(
-                  color: AppColors.kBackgroundDark,
-                  fontSize: 20.sp,
-                  fontWeight: FontWeight.w600,
-                ),
+              child: TextView(
+                  text: 'Im a',
+                color: AppColors.kBackgroundDark,
+                fontSize: 20.sp,
+                fontWeight: FontWeight.w600,
               ),
             ),
+
             SizedBox(height: 20.h),
             optionCard('Buyer', Icons.shopping_cart, selectedRole == 'Buyer'),
             SizedBox(height: 15.h),
@@ -157,7 +157,14 @@ class _CreateTransactionScreenState extends State<CreateTransactionScreen> {
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(30.r)),
                 ),
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => TransactionDetailsPage2(),
+                    ),
+                  );
+                },
                 child: Text(
                   'Next',
                   style: GoogleFonts.poppins(

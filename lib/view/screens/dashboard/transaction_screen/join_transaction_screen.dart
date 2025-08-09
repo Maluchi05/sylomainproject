@@ -41,7 +41,7 @@ class TransactionHistoryScreenState extends ConsumerState<JoinTransactionScreen>
             bottom: PreferredSize(
               preferredSize: const Size.fromHeight(8),
               child: Container(
-                height: 8,
+                height: 12,
                 color: const Color(0xFFF6F8FA), // Your separator color
               ),
             ),
