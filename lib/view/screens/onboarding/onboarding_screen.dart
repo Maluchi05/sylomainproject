@@ -126,7 +126,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         alignment: Alignment.topRight,
         child: InkWell(
           onTap: () {
-            pageController.animateToPage(
+             pageController.animateToPage(
               numPages - 1,
               duration: const Duration(milliseconds: 200),
               curve: Curves.easeOut,
