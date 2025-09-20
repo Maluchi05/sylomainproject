@@ -29,7 +29,7 @@ class AppTheme {
       onPrimaryContainer: AppColors.kFadedBlue,
       tertiary: AppColors.kAshBlue,
     ),
-    bottomAppBarTheme: const BottomAppBarTheme(color: Colors.red),
+    bottomAppBarTheme: const BottomAppBarThemeData(color: Colors.red),
     primaryColor: AppColors.kPrimary1,
     tabBarTheme: TabBarThemeData( indicatorColor: AppColors.kPrimary2 ),
     // canvasColor: AppColors.lightCanvasColor,
@@ -56,7 +56,7 @@ class AppTheme {
           .titleLarge!
           .copyWith(fontSize: 18, fontWeight: FontWeight.w600),
       iconTheme: ThemeData.light().iconTheme,
-      color: AppColors.kTransparent,
+      backgroundColor: AppColors.kTransparent,
       systemOverlayStyle: const SystemUiOverlayStyle(
         statusBarBrightness: Brightness.light,
         statusBarIconBrightness: Brightness.light,
@@ -119,7 +119,7 @@ cardColor: AppColors.kContainerBackground,
               .titleLarge!
               .copyWith(fontSize: 18, fontWeight: FontWeight.w600),
           iconTheme: ThemeData.dark().iconTheme,
-      color: AppColors.kPrimary1Dark,
+      backgroundColor: AppColors.kPrimary1Dark,
           systemOverlayStyle: const SystemUiOverlayStyle(
             statusBarBrightness: Brightness.dark,
             statusBarIconBrightness: Brightness.dark,

@@ -163,7 +163,7 @@
 //           boxShadow: [
 //             if (isSelected)
 //               BoxShadow(
-//                 color: AppColors.kPrimary1.withOpacity(0.3),
+//                 color: AppColors.kPrimary1.withValues(alpha: 0.3),
 //                 blurRadius: 10,
 //                 offset: const Offset(0, 4),
 //               ),
@@ -438,7 +438,7 @@
 //           boxShadow: [
 //             if (isSelected)
 //               BoxShadow(
-//                 color: AppColors.kPrimary1.withOpacity(0.3),
+//                 color: AppColors.kPrimary1.withValues(alpha: 0.3),
 //                 blurRadius: 10,
 //                 offset: const Offset(0, 4),
 //               ),

@@ -87,7 +87,7 @@ class ProfileBackend extends ApiService {
     required String personalPhotoPath,
     required String documentPhotoPath,
   }) async {
-    List<MultipartFile>? fileItems = [];
+   /// List<MultipartFile>? fileItems = [];
 
     return postMth(
       submitKYCUri,

@@ -18,7 +18,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
   @override
   Widget build(BuildContext context) {
     var profileProvider = ref.watch(profileViewModel);
-    var theme = Theme.of(context);
+    /// var theme = Theme.of(context);
     return Scaffold(
       // backgroundColor: AppColors.kScaffoldBackgroundColor,
       appBar: AppBars.mainAppBar(

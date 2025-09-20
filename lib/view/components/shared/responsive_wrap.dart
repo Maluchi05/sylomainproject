@@ -83,7 +83,7 @@ class MResponsiveWrap extends ConsumerWidget {
           curve: Curves.easeInOut,
           padding: EdgeInsets.all(24.r),
           decoration: BoxDecoration(
-            color: AppColors.kOrange.withOpacity(0.08),
+            color: AppColors.kOrange.withValues(alpha: 0.08),
             shape: BoxShape.circle,
           ),
           child: SizedBox(

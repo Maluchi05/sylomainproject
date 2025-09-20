@@ -43,7 +43,7 @@ class _WalletScreenState extends State<WalletScreen> {
                 borderRadius: BorderRadius.circular(20.r),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black. withOpacity(0.05),
+                    color: Colors.black. withValues(alpha: 0.05),
                     blurRadius: 12,
                     offset: Offset(0, 6),
                   ),
@@ -156,7 +156,7 @@ class _WalletScreenState extends State<WalletScreen> {
         borderRadius: BorderRadius.circular(12.r),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.03),
+            color: Colors.black.withValues(alpha: 0.03),
             blurRadius: 10,
             offset: Offset(0, 4),
           )

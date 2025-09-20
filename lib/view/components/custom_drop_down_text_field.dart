@@ -91,7 +91,7 @@ class _CustomDropDownFieldState extends ConsumerState<CustomDropDownField> {
             ),
             DropdownButtonFormField<String>(
               isExpanded: true,
-              value: dropdownValue,
+              initialValue: dropdownValue,
               // iconSize: 15.r,
               // icon: Icon(Icons.arrow_drop_down, color: theme.colorScheme.primary, size: 15.r,),
               icon: const Icon(Icons.keyboard_arrow_down, color: AppColors.kSubText400,),
@@ -130,7 +130,7 @@ class _CustomDropDownFieldState extends ConsumerState<CustomDropDownField> {
                 // ) : null,
                 filled: true,
                 fillColor: widget.readOnly
-                    ? const Color(0xFFE7E7E7).withOpacity(0.8)
+                    ? const Color(0xFFE7E7E7).withValues(alpha: 0.8)
                     : widget.fillColor,
                 contentPadding:
                     EdgeInsets.symmetric(horizontal: 12.w, vertical: 13.h),

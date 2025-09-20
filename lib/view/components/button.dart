@@ -45,7 +45,7 @@ class DefaultButtonMain extends StatelessWidget {
       width: width,
       padding: padding,
       decoration: BoxDecoration(
-          color: (buttonState == ButtonState.disabled) ? AppColors.kPrimary1.withOpacity(0.2) : color,
+          color: (buttonState == ButtonState.disabled) ? AppColors.kPrimary1.withValues(alpha: 0.2) : color,
 
           /// This line of code is setting the background color of the button. It checks the value of the
           /// `buttonState` parameter and if it is equal to `ButtonState.disabled`, it sets the color to

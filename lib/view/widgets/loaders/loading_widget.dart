@@ -26,7 +26,7 @@ class LoadingWidget extends StatelessWidget {
               child: Visibility(
                 visible: isLoading,
                 child: ColoredBox(
-                  color: AppColors.kBackgroundDark.withOpacity(0.85),
+                  color: AppColors.kBackgroundDark.withValues(alpha: 0.85),
                   child:  Center(
                     child:  Column(
                       mainAxisAlignment: MainAxisAlignment.center,

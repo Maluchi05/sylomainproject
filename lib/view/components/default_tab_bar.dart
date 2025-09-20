@@ -1,6 +1,5 @@
 import 'package:sylo/src/config.dart';
-import 'package:sylo/src/providers.dart';
-import 'package:flutter/material.dart';
+ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sylo/utils/extensions/extensions.dart';
 
@@ -28,7 +27,7 @@ class DefaultTabBar extends ConsumerWidget {
   final FontWeight tabFontWeight;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    var themeMode = ref.watch(themeViewModel).themeMode;
+    //var themeMode = ref.watch(themeViewModel).themeMode;
     bool isLightMode = context.isLightMode;
     return Container(
       height: height,

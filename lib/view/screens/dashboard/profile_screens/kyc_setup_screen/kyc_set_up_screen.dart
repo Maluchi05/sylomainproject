@@ -117,7 +117,7 @@ class _KycSetUpScreenState extends ConsumerState<KycSetUpScreen> {
               const SizedBox(height: 5),
               DropdownButtonFormField<String>(
                 dropdownColor: AppColors.kTextFieldBackground,
-                value: selectedDocument,
+                initialValue: selectedDocument,
                 hint: TextView( text: selectedDocument ?? "Select Document"),
                 onChanged: (value) {
                   setState(() {

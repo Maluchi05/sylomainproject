@@ -22,8 +22,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Widget build(BuildContext context) {
     var provider = ref.watch(authViewModel);
     var authenticationProvider = ref.watch(authViewModel);
-    var themeProvider = ref.watch(themeViewModel); // Access ThemeConfig
-    final themeMode = themeProvider.themeMode;
+    // var themeProvider = ref.watch(themeViewModel); // Access ThemeConfig
+    // final themeMode = themeProvider.themeMode;
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -168,46 +168,33 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     var themeProvider= ref.watch(themeViewModel); // Access ThemeConfig
     final themeMode = themeProvider.themeMode;
 
-    return Column(children: [
-
-      RadioListTile<ThemeMode>(
-          title: const Text('Light Theme'),
-          value: ThemeMode.light,
-          groupValue: themeMode,
-          onChanged: (value) async {
-            SharedPreferences prefs  =
-            await SharedPreferences.getInstance();
-            themeProvider.setThemeMode(value!);
-            prefs.setBool('isDarkTheme', false);
-            // navigateGoRouterReplace(context, AppRouteNames.splashScreen);
-
-          }
-      ),
-      RadioListTile<ThemeMode>(
-        title: const Text('Dark Theme'),
-        value: ThemeMode.dark,
-        groupValue: themeMode,
-        onChanged: (value) async{
-          SharedPreferences prefs  =
-          await SharedPreferences.getInstance();
-          themeProvider.setThemeMode(value!);
-          prefs.setBool('isDarkTheme', true);
-          // navigateGoRouterReplace(context, AppRouteNames.splashScreen);
-        },
-      ),
-      RadioListTile<ThemeMode>(
-        title:  TextView(text: 'System Default', color: themeMode == ThemeMode.light? Colors.red: themeMode == ThemeMode.system? Colors.green: Colors.white),
-        value: ThemeMode.system,
-        groupValue: themeMode,
-        onChanged: (value) async {
-          SharedPreferences prefs = await SharedPreferences.getInstance();
-          themeProvider.setThemeMode(value!);
+    return RadioGroup<ThemeMode>(
+      groupValue: themeMode,
+      onChanged: (ThemeMode? value) async {
+        SharedPreferences prefs = await SharedPreferences.getInstance();
+        themeProvider.setThemeMode(value!);
+        if(value == ThemeMode.system){
           prefs.remove('isDarkTheme'); // Clear specific theme preference
-          // navigateGoRouterReplace(context, AppRouteNames.splashScreen);
+        } else{
+          prefs.setBool('isDarkTheme', value == ThemeMode.dark);
+        }
+      },
+      child: Column(children: [
 
-        },
-      ),
-    ],);
+        RadioListTile<ThemeMode>(
+            title: const Text('Light Theme'),
+            value: ThemeMode.light,
+        ),
+        RadioListTile<ThemeMode>(
+          title: const Text('Dark Theme'),
+          value: ThemeMode.dark,
+        ),
+        RadioListTile<ThemeMode>(
+          title:  TextView(text: 'System Default', color: themeMode == ThemeMode.light? Colors.red: themeMode == ThemeMode.system? Colors.green: Colors.white),
+          value: ThemeMode.system,
+        ),
+      ],),
+    );
   }
 }
 

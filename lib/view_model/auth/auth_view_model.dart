@@ -94,7 +94,7 @@ class AuthViewModel extends ChangeNotifier {
     text: TTexts.continueText,
   );
 
-  CustomButtonState _buttonCreatePasswordState = CustomButtonState(
+  final CustomButtonState _buttonCreatePasswordState = CustomButtonState(
     buttonState: ButtonState.disabled,
     text: TTexts.continueText,
   );

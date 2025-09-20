@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sylo/src/components.dart';
 import 'package:sylo/src/config.dart';
-import 'package:sylo/src/providers.dart';
 
 class SuccessScreen extends ConsumerStatefulWidget {
   final String title;
@@ -29,8 +28,7 @@ class _SuccessScreenState extends ConsumerState<SuccessScreen> {
 
   @override
   Widget build(BuildContext context) {
-    var themeMode = ref.watch(themeViewModel).themeMode;
-    var theme = Theme.of(context);
+    // var theme = Theme.of(context);
     return PopScope(
       onPopInvokedWithResult:  (didPop, val) async => false,
       child: Scaffold(

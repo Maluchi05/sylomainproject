@@ -5,7 +5,6 @@ import 'package:sylo/src/config.dart';
 import 'package:sylo/src/providers.dart';
 import 'package:sylo/src/screens.dart';
 import 'package:sylo/utils/alerts.dart';
-import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 
 
 class DashBoardScreen extends ConsumerStatefulWidget {
@@ -37,7 +36,7 @@ class _DashBoardScreenState extends ConsumerState<DashBoardScreen> {
   @override
   void initState() {
     Future.microtask(() async {
-      await ref.read(dashboardViewModel).setPageIndex(selectedPageIndex: widget.currentIndex ?? 0);
+      await ref.read(dashboardViewModel).setPageIndex(selectedPageIndex: widget.currentIndex);
     });
     super.initState();
   }
@@ -169,16 +168,16 @@ class _DashBoardScreenState extends ConsumerState<DashBoardScreen> {
     );
   }
 
-  Widget _buildNavIcon(String assetPath, {required IconData fallback}) {
-    return Image.asset(
-      assetPath,
-      width: 28.w,
-      height: 28.h,
-      errorBuilder: (context, error, stackTrace) {
-        return Icon(fallback, size: 28.w);
-      },
-    );
-  }
+  // Widget _buildNavIcon(String assetPath, {required IconData fallback}) {
+  //   return Image.asset(
+  //     assetPath,
+  //     width: 28.w,
+  //     height: 28.h,
+  //     errorBuilder: (context, error, stackTrace) {
+  //       return Icon(fallback, size: 28.w);
+  //     },
+  //   );
+  // }
 
 
   Widget _buildIcon(IconData icon,) {

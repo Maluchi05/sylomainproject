@@ -35,7 +35,7 @@ class EmptyListStateWidget extends ConsumerWidget {
           ),
           TextView(
             text: stateDesc,
-            color: theme.colorScheme.primary.withOpacity(.8),
+            color: theme.colorScheme.primary.withValues(alpha: .8),
             fontSize: 13, textAlign: TextAlign.center,
           ),
           SizedBox(

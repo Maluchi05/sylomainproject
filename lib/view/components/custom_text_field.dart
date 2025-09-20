@@ -206,7 +206,7 @@ class _CustomTextFieldState extends ConsumerState<CustomTextField> {
                 contentPadding:
                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 13.h),
                 fillColor: widget.readOnly &&  widget.fillColor == null ?
-               const Color(0xFFE7E7E7).withOpacity(0.8)
+               const Color(0xFFE7E7E7).withValues(alpha: 0.8)
                 // theme.cardColor 
                     : widget.fillColor,
                 enabledBorder: widget.isFilled

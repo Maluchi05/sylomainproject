@@ -25,7 +25,7 @@ class PassCheckRequirements extends ConsumerWidget {
         padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h), // Add padding
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(5.r),
-          border: Border.all(color:passCheck!? AppColors.kPrimary1: theme.colorScheme.secondary.withOpacity(0.2), width: 0.5.r),
+          border: Border.all(color:passCheck!? AppColors.kPrimary1: theme.colorScheme.secondary.withValues(alpha: 0.2), width: 0.5.r),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min, // Ensure the Row only takes necessary space

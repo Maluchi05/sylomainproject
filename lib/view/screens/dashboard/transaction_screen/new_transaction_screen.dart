@@ -2,7 +2,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:sylo/model/local/dummy_data.dart';
 import 'package:sylo/src/config.dart';
 import 'package:sylo/src/components.dart';
@@ -184,7 +183,7 @@ class TransactionConfirmationDialog extends ConsumerWidget {
                       fontWeight: FontWeight.bold,
                     ),
                     TextView(
-                     text: "NGN " +UtilFunctions.formatAmount(double.parse(paymentAmount)),
+                     text: "NGN ${UtilFunctions.formatAmount(double.parse(paymentAmount))}",
                      // text: paymentAmount,
                       color: AppColors.kPrimary1Dark,
                       fontSize: 20.spMin,

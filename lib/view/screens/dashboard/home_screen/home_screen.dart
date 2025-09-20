@@ -190,7 +190,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
+                  color: Colors.black.withValues(alpha: 0.05),
                   blurRadius: 6,
                   offset: const Offset(0, 3),
                 ),
@@ -257,7 +257,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           // boxShadow: [
           //   if (isSelected)
           //     BoxShadow(
-          //       color: AppColors.kPrimary1Dark.withOpacity(0.3),
+          //       color: AppColors.kPrimary1Dark.withValues(alpha: 0.3),
           //       blurRadius: 10,
           //       offset: const Offset(0, 4),
           //     ),

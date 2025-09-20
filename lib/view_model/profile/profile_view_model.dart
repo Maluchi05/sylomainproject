@@ -112,7 +112,6 @@ class ProfileViewModel extends ChangeNotifier {
   final bool _isAddingBankDetails = false;
   bool get isAddBankDetails => _isAddingBankDetails;
 
-  final bool _isFetchingLandlordBanks = true;
 
   double _uploadProgress = 0.0;
   bool _showUploadIndicator = false;

@@ -46,7 +46,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     ref.watch(themeViewModel);
-    var theme = Theme.of(context);
+   /// var theme = Theme.of(context);
     return Scaffold(
       backgroundColor: AppColors.kWhite,
       body:  Center(

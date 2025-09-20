@@ -10,7 +10,7 @@ final loaderOne = Padding(
 );
 
 class _AnimatedLoader extends StatefulWidget {
-  const _AnimatedLoader({Key? key}) : super(key: key);
+  const _AnimatedLoader();
 
   @override
   State<_AnimatedLoader> createState() => _AnimatedLoaderState();
@@ -54,7 +54,7 @@ class _AnimatedLoaderState extends State<_AnimatedLoader>
               shape: BoxShape.circle,
               gradient: LinearGradient(
                 colors: [
-                  AppColors.kPrimary1.withOpacity(0.6),
+                  AppColors.kPrimary1.withValues(alpha: 0.6),
                   AppColors.kPrimary1,
                 ],
                 begin: Alignment.topLeft,
@@ -62,7 +62,7 @@ class _AnimatedLoaderState extends State<_AnimatedLoader>
               ),
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.kPrimary1.withOpacity(0.3),
+                  color: AppColors.kPrimary1.withValues(alpha: 0.3),
                   blurRadius: 16,
                   spreadRadius: 6,
                 ),
