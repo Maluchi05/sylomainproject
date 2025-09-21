@@ -73,7 +73,7 @@ class ProfileImage extends ConsumerWidget {
                       child: Center(
                         child: TextView(
                           text: profileProvider.getInitials(
-                              '${DummyData.lastName??''} ${DummyData.firstName??''}'), color: Colors.white, fontSize: 30.spMin,),
+                              '${DummyData.lastName??''} ${DummyData.firstName??''}'), color: Colors.white, fontSize: 20.spMin,),
                       ),
                     ),
                     // placeholder: (context, url) => SvgPicture.asset(

@@ -8,6 +8,7 @@ import 'package:sylo/config/app_images.dart';
 import 'package:sylo/model/local/dummy_data.dart';
 import 'package:sylo/routing/app_routing.dart';
 import 'package:sylo/src/components.dart';
+import 'package:sylo/src/providers.dart';
 import 'package:sylo/view_model/dashboard/trx_view_model.dart';
 
 import '../../../../src/utils.dart';
@@ -30,6 +31,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     var trxProvider = ref.watch(trxViewModel);
+    var profileProvider = ref.watch(profileViewModel);
     return SafeArea(
       child: Padding(
         padding: const EdgeInsetsGeometry.all(20),
@@ -40,17 +42,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Container(
+                  ProfileImage(imageType: ProfileImageType.user,
+                    imageUrl: profileProvider.profileData?.data?.user?.avatarImage.toString(),
                     height: 50.h,
                     width: 50.w,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: AppColors.kBackgroundDark,
-                      image: const DecorationImage(
-                        image: AssetImage(AppImagesPngs.profilePic),
-                        fit: BoxFit.cover,
-                      ),
-                    ),
                   ),
                   Container(
                     height: 55.h,
@@ -143,7 +138,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         width: double.infinity,
                         height: 48,
                         child:  DefaultButtonMain(
-                          buttonState: trxProvider.isLoadingTransactions ? ButtonState.loading : ButtonState.idle,
+                          buttonState: trxProvider.isLoadingATransactions ? ButtonState.loading : ButtonState.idle,
                           onPressed: (){
 
                             if (trxFormKey.currentState!.validate()) {

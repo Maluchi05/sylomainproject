@@ -18,6 +18,7 @@ final trxViewModel =
 
 class TrxViewModel extends ChangeNotifier {
 
+  bool isLoadingATransactions = false;
   bool isLoadingTransactions = false;
   bool isLoadingCancelTransaction = false;
   bool isLoadingConfirmTransaction = false;
@@ -136,7 +137,7 @@ class TrxViewModel extends ChangeNotifier {
 
 
   Future <void> findATransaction(context, String transactionId) async {
-    isLoadingTransactions = true;
+    isLoadingATransactions = true;
     notifyListeners();
 
     try {
@@ -169,12 +170,12 @@ class TrxViewModel extends ChangeNotifier {
           }
         }
       }).whenComplete(() {
-        isLoadingTransactions = false;
+        isLoadingATransactions = false;
         notifyListeners();
 
       });
     } catch (e, s) {
-      isLoadingTransactions = false;
+      isLoadingATransactions = false;
       notifyListeners();
       // showToast(
       //   msg: TTexts.somethingWentWrong,
