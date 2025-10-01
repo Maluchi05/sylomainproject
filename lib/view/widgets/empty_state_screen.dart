@@ -15,11 +15,10 @@ class EmptyStateScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(height: 700,
+    return Container(height: 700, width: 400.w,color: Colors.transparent,
       child: Scaffold(
-        backgroundColor: AppColors.kScaffoldBackgroundColor,
-        body: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 29.w),
+        backgroundColor: AppColors.kTransparent,
+        body: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,

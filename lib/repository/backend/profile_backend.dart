@@ -47,15 +47,6 @@ class ProfileBackend extends ApiService {
         headers: apiHeaderWithToken());
   }
 
-  Future<dynamic> fetchUserWallet() async {
-    return getMth(fetchUserWalletUri, headers: apiHeaderWithToken());
-  }
-
-  Future<dynamic> fetchUserSpecificWallet({required String walletId}) async {
-    return getMth(fetchUserSpecificWalletUri(walletId: walletId),
-        headers: apiHeaderWithToken());
-  }
-
   Future<dynamic> uploadKYCDoc({
     required File personalPhoto,
     required File documentPhoto,

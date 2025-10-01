@@ -1,3 +1,5 @@
+import 'package:sylo/model/response/pagination.dart';
+
 class TransactionHistoryResponse {
   TransactionHistoryResponse({
       this.success,
@@ -38,71 +40,36 @@ TransactionHistoryResponse copyWith({  bool? success,
 
 }
 
-class Pagination {
-  Pagination({
-      this.page, 
-      this.limit, 
-      this.total, 
-      this.totalPages,});
-
-  Pagination.fromJson(dynamic json) {
-    page = json['page'];
-    limit = json['limit'];
-    total = json['total'];
-    totalPages = json['totalPages'];
-  }
-  num? page;
-  num? limit;
-  num? total;
-  num? totalPages;
-Pagination copyWith({  num? page,
-  num? limit,
-  num? total,
-  num? totalPages,
-}) => Pagination(  page: page ?? this.page,
-  limit: limit ?? this.limit,
-  total: total ?? this.total,
-  totalPages: totalPages ?? this.totalPages,
-);
-  Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['page'] = page;
-    map['limit'] = limit;
-    map['total'] = total;
-    map['totalPages'] = totalPages;
-    return map;
-  }
-
-}
 
 class Transaction {
   Transaction({
-    this.id,
-    this.userId,
-    this.paymentName,
-    this.paymentBank,
-    this.paymentAccountNumber,
-    this.email,
-    this.paymentAmount,
-    this.productDetails,
-    this.selectedUserType,
-    this.proofOfWaybill,
-    this.participants,
-    this.status,
-    this.paymentStatus,
-    this.buyerConfirmed,
-    this.sellerConfirmed,
-    this.payoutReleased,
-    this.funded,
-    this.paymentBankCode,
-    this.buyerWalletId,
-    this.sellerWalletId,
-    this.locked,
-    this.lockedAmount,
-    this.messages,
-    this.createdAt,
-    this.v,
-    this.userRole,});
+      this.id,
+      this.userId,
+      this.paymentName,
+      this.paymentBank,
+      this.paymentAccountNumber,
+      this.email,
+      this.paymentAmount,
+      this.productDetails,
+      this.selectedUserType,
+      this.proofOfWaybill,
+      this.participants,
+      this.status,
+      this.paymentStatus,
+      this.buyerConfirmed,
+      this.sellerConfirmed,
+      this.payoutReleased,
+      this.funded,
+      this.paymentBankCode,
+      this.buyerWalletId,
+      this.sellerWalletId,
+      this.locked,
+      this.lockedAmount,
+      this.messages,
+      this.createdAt,
+      this.v,
+      this.chatroomId,
+      this.userRole,});
 
   Transaction.fromJson(dynamic json) {
     id = json['_id'];
@@ -140,6 +107,7 @@ class Transaction {
     }
     createdAt = json['createdAt'];
     v = json['__v'];
+    chatroomId = json['chatroomId'];
     userRole = json['userRole'];
   }
   String? id;
@@ -152,7 +120,7 @@ class Transaction {
   ProductDetails? productDetails;
   String? selectedUserType;
   String? proofOfWaybill;
-  List<Participants>? participants;
+  List<dynamic>? participants;
   String? status;
   String? paymentStatus;
   bool? buyerConfirmed;
@@ -161,66 +129,69 @@ class Transaction {
   bool? funded;
   String? paymentBankCode;
   String? buyerWalletId;
-  String? sellerWalletId;
+  dynamic sellerWalletId;
   bool? locked;
   num? lockedAmount;
   List<dynamic>? messages;
   String? createdAt;
   num? v;
+  String? chatroomId;
   String? userRole;
-  Transaction copyWith({  String? id,
-    UserId? userId,
-    String? paymentName,
-    String? paymentBank,
-    String? paymentAccountNumber,
-    String? email,
-    num? paymentAmount,
-    ProductDetails? productDetails,
-    String? selectedUserType,
-    String? proofOfWaybill,
-    List<Participants>? participants,
-    String? status,
-    String? paymentStatus,
-    bool? buyerConfirmed,
-    bool? sellerConfirmed,
-    bool? payoutReleased,
-    bool? funded,
-    String? paymentBankCode,
-    String? buyerWalletId,
-    String? sellerWalletId,
-    bool? locked,
-    num? lockedAmount,
-    List<dynamic>? messages,
-    String? createdAt,
-    num? v,
-    String? userRole,
-  }) => Transaction(  id: id ?? this.id,
-    userId: userId ?? this.userId,
-    paymentName: paymentName ?? this.paymentName,
-    paymentBank: paymentBank ?? this.paymentBank,
-    paymentAccountNumber: paymentAccountNumber ?? this.paymentAccountNumber,
-    email: email ?? this.email,
-    paymentAmount: paymentAmount ?? this.paymentAmount,
-    productDetails: productDetails ?? this.productDetails,
-    selectedUserType: selectedUserType ?? this.selectedUserType,
-    proofOfWaybill: proofOfWaybill ?? this.proofOfWaybill,
-    participants: participants ?? this.participants,
-    status: status ?? this.status,
-    paymentStatus: paymentStatus ?? this.paymentStatus,
-    buyerConfirmed: buyerConfirmed ?? this.buyerConfirmed,
-    sellerConfirmed: sellerConfirmed ?? this.sellerConfirmed,
-    payoutReleased: payoutReleased ?? this.payoutReleased,
-    funded: funded ?? this.funded,
-    paymentBankCode: paymentBankCode ?? this.paymentBankCode,
-    buyerWalletId: buyerWalletId ?? this.buyerWalletId,
-    sellerWalletId: sellerWalletId ?? this.sellerWalletId,
-    locked: locked ?? this.locked,
-    lockedAmount: lockedAmount ?? this.lockedAmount,
-    messages: messages ?? this.messages,
-    createdAt: createdAt ?? this.createdAt,
-    v: v ?? this.v,
-    userRole: userRole ?? this.userRole,
-  );
+Transaction copyWith({  String? id,
+  UserId? userId,
+  String? paymentName,
+  String? paymentBank,
+  String? paymentAccountNumber,
+  String? email,
+  num? paymentAmount,
+  ProductDetails? productDetails,
+  String? selectedUserType,
+  String? proofOfWaybill,
+  List<dynamic>? participants,
+  String? status,
+  String? paymentStatus,
+  bool? buyerConfirmed,
+  bool? sellerConfirmed,
+  bool? payoutReleased,
+  bool? funded,
+  String? paymentBankCode,
+  String? buyerWalletId,
+  dynamic sellerWalletId,
+  bool? locked,
+  num? lockedAmount,
+  List<dynamic>? messages,
+  String? createdAt,
+  num? v,
+  String? chatroomId,
+  String? userRole,
+}) => Transaction(  id: id ?? this.id,
+  userId: userId ?? this.userId,
+  paymentName: paymentName ?? this.paymentName,
+  paymentBank: paymentBank ?? this.paymentBank,
+  paymentAccountNumber: paymentAccountNumber ?? this.paymentAccountNumber,
+  email: email ?? this.email,
+  paymentAmount: paymentAmount ?? this.paymentAmount,
+  productDetails: productDetails ?? this.productDetails,
+  selectedUserType: selectedUserType ?? this.selectedUserType,
+  proofOfWaybill: proofOfWaybill ?? this.proofOfWaybill,
+  participants: participants ?? this.participants,
+  status: status ?? this.status,
+  paymentStatus: paymentStatus ?? this.paymentStatus,
+  buyerConfirmed: buyerConfirmed ?? this.buyerConfirmed,
+  sellerConfirmed: sellerConfirmed ?? this.sellerConfirmed,
+  payoutReleased: payoutReleased ?? this.payoutReleased,
+  funded: funded ?? this.funded,
+  paymentBankCode: paymentBankCode ?? this.paymentBankCode,
+  buyerWalletId: buyerWalletId ?? this.buyerWalletId,
+  sellerWalletId: sellerWalletId ?? this.sellerWalletId,
+  locked: locked ?? this.locked,
+  lockedAmount: lockedAmount ?? this.lockedAmount,
+  messages: messages ?? this.messages,
+  createdAt: createdAt ?? this.createdAt,
+  v: v ?? this.v,
+  chatroomId: chatroomId ?? this.chatroomId,
+  userRole: userRole ?? this.userRole,
+);
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['_id'] = id;
@@ -256,11 +227,76 @@ class Transaction {
     }
     map['createdAt'] = createdAt;
     map['__v'] = v;
+    map['chatroomId'] = chatroomId;
     map['userRole'] = userRole;
     return map;
   }
 
 }
+
+class ProductDetails {
+  ProductDetails({
+      this.description,
+      this.amount,});
+
+  ProductDetails.fromJson(dynamic json) {
+    description = json['description'];
+    amount = json['amount'];
+  }
+  String? description;
+  num? amount;
+ProductDetails copyWith({  String? description,
+  num? amount,
+}) => ProductDetails(  description: description ?? this.description,
+  amount: amount ?? this.amount,
+);
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['description'] = description;
+    map['amount'] = amount;
+    return map;
+  }
+
+}
+
+class UserId {
+  UserId({
+      this.id,
+      this.firstName,
+      this.lastName,
+      this.email,});
+
+  UserId.fromJson(dynamic json) {
+    id = json['_id'];
+    firstName = json['firstName'];
+    lastName = json['lastName'];
+    email = json['email'];
+  }
+  String? id;
+  String? firstName;
+  String? lastName;
+  String? email;
+UserId copyWith({  String? id,
+  String? firstName,
+  String? lastName,
+  String? email,
+}) => UserId(  id: id ?? this.id,
+  firstName: firstName ?? this.firstName,
+  lastName: lastName ?? this.lastName,
+  email: email ?? this.email,
+);
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['_id'] = id;
+    map['firstName'] = firstName;
+    map['lastName'] = lastName;
+    map['email'] = email;
+    return map;
+  }
+
+}
+
+
 
 class Participants {
   Participants({
@@ -275,19 +311,23 @@ class Participants {
     lastName = json['lastName'];
     email = json['email'];
   }
+
   String? id;
   String? firstName;
   String? lastName;
   String? email;
-  Participants copyWith({  String? id,
+
+  Participants copyWith({ String? id,
     String? firstName,
     String? lastName,
     String? email,
-  }) => Participants(  id: id ?? this.id,
-    firstName: firstName ?? this.firstName,
-    lastName: lastName ?? this.lastName,
-    email: email ?? this.email,
-  );
+  }) =>
+      Participants(id: id ?? this.id,
+        firstName: firstName ?? this.firstName,
+        lastName: lastName ?? this.lastName,
+        email: email ?? this.email,
+      );
+
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['_id'] = id;
@@ -296,67 +336,4 @@ class Participants {
     map['email'] = email;
     return map;
   }
-
-}
-
-class ProductDetails {
-  ProductDetails({
-    this.description,
-    this.amount,});
-
-  ProductDetails.fromJson(dynamic json) {
-    description = json['description'];
-    amount = json['amount'];
-  }
-  String? description;
-  num? amount;
-  ProductDetails copyWith({  String? description,
-    num? amount,
-  }) => ProductDetails(  description: description ?? this.description,
-    amount: amount ?? this.amount,
-  );
-  Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['description'] = description;
-    map['amount'] = amount;
-    return map;
-  }
-
-}
-
-class UserId {
-  UserId({
-    this.id,
-    this.firstName,
-    this.lastName,
-    this.email,});
-
-  UserId.fromJson(dynamic json) {
-    id = json['_id'];
-    firstName = json['firstName'];
-    lastName = json['lastName'];
-    email = json['email'];
-  }
-  String? id;
-  String? firstName;
-  String? lastName;
-  String? email;
-  UserId copyWith({  String? id,
-    String? firstName,
-    String? lastName,
-    String? email,
-  }) => UserId(  id: id ?? this.id,
-    firstName: firstName ?? this.firstName,
-    lastName: lastName ?? this.lastName,
-    email: email ?? this.email,
-  );
-  Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['_id'] = id;
-    map['firstName'] = firstName;
-    map['lastName'] = lastName;
-    map['email'] = email;
-    return map;
-  }
-
 }

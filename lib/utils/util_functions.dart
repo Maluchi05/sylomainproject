@@ -81,6 +81,15 @@ class UtilFunctions {
     }
   }
 
+  static String? getANotificationTime(String? dateTimeString) {
+    if (dateTimeString != null) {
+      final dateTime = DateTime.parse(dateTimeString);
+      final period = dateTime.hour >= 12 ? 'PM' : 'AM';
+      return "${dateTime.hour}:${dateTime.minute.toString().padLeft(2, "0")} $period";
+    }
+    return null;
+  }
+
 
   static String currency(context,{String? name}) {
     Locale locale = Localizations.localeOf(context);

@@ -70,7 +70,7 @@ class _TransactionHistoryScreenState extends ConsumerState<TransactionHistoryScr
                     TransactionListFilter( status: "all",),
                     TransactionListFilter( status: "active",),
                     TransactionListFilter( status: "completed",),
-                    TransactionListFilter( status: "pending",),
+                    TransactionListFilter( status: "cancelled",),
                   ],
                 ),
               ),
@@ -121,6 +121,8 @@ class _TransactionListFilterState extends ConsumerState<TransactionListFilter> {
     return XResponsiveWrap.mobile( loading: trxProvider.isLoadingTransactions,
         backgroundColor:Colors.transparent,
         onRefresh: (){
+
+      logger.w(widget.status);
           return     ref.watch(trxViewModel).fetchTransactions(context,
             status: widget.status );
         },

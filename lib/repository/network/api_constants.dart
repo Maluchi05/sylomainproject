@@ -120,16 +120,6 @@ class ApiConstants {
       host: host,
       path: '/kyc-verification');
 
-  // Uri get createWalletUri =>
-  //     Uri(scheme: scheme, host: host, path: '/wallet');
-
-  Uri get fetchUserWalletUri =>
-      Uri(scheme: scheme, host: host, path: '/wallet');
-
-  Uri fetchUserSpecificWalletUri({required String walletId}) => Uri(
-      scheme: scheme,
-      host: host,
-      path: '/wallet/$walletId');
 
   Uri get changePasswordUri => Uri(
       scheme: scheme,
@@ -171,22 +161,128 @@ class ApiConstants {
   ///<------------------------------- Banks api ends here ----------------------------------->
   ///
   ///
+  ///<------------------------------- Wallet api begins here ----------------------------------->
+
+
+  Uri get walletBalanceUri => Uri(
+    scheme: scheme,
+    host: host,
+    path: '$api/wallet/balance',
+  );
+  Uri get checkFundingReadinessUri => Uri(
+    scheme: scheme,
+    host: host,
+    path: '$api/wallet/check-funding-readiness',
+  );
+
+  Uri get fundWalletUri => Uri(
+    scheme: scheme,
+    host: host,
+    path: '$api/wallet/fund',
+  );
+
+  Uri get withdrawFromWalletUri => Uri(
+    scheme: scheme,
+    host: host,
+    path: '$api/wallet/withdraw',
+  );
+
+  Uri walletTransactionsUri({required String page, limit, startDate, endDate, searchString}) =>
+      Uri(scheme: scheme, host: host, path:'$api/wallet/transactions',);
+
+  Uri get verifyBankAccountUri => Uri(
+    scheme: scheme,
+    host: host,
+    path: '$api/wallet/verify-account',
+  );
+
+  Uri get paystackBanksUri => Uri(
+    scheme: scheme,
+    host: host,
+    path: '$api/wallet/paystack/banks',
+  );
+
+
+
+
+
+
+
+  // Uri fetchUserSpecificWalletUri({required String walletId}) => Uri(
+  //     scheme: scheme,
+  //     host: host,
+  //     path: '/wallet/$walletId');
+
+  // Uri walletFundingStatusUri({required String reference}) => Uri(
+  //   scheme: scheme,
+  //   host: host,
+  //   path: '$api/wallet/funding-status/$reference',
+  // );
+  //
+  // Uri get reconcileWalletUri => Uri(
+  //   scheme: scheme,
+  //   host: host,
+  //   path: '$api/wallet/reconcile',
+  // );
+  //
+  // Uri get checkPaystackBalanceUri => Uri(
+  //   scheme: scheme,
+  //   host: host,
+  //   path: '$api/wallet/check-paystack-balance',
+  // );
+  //
+  // Uri get pendingWithdrawalsUri => Uri(
+  //   scheme: scheme,
+  //   host: host,
+  //   path: '$api/wallet/pending-withdrawals',
+  // );
+
+
+
+  ///<------------------------------- Wallet api ends here ----------------------------------->
+  ///
+  ///
   ///
 
   ///<------------------------------- Notification api begins here ----------------------------------->
-  Uri get fetchAllUserNotificationUri =>
-      Uri(scheme: scheme, host: host, path: '/notifications');
+
+  Uri fetchAllUserNotificationUri({required String page, limit}) =>
+      Uri(scheme: scheme, host: host, path: '$api/notifications/');
 
   Uri fetchSingleNotificationByIdUri({required String id}) =>
-      Uri(scheme: scheme, host: host, path: '/notifications/$id');
+      Uri(scheme: scheme, host: host, path: '$api/notifications/$id');
+
+
+  Uri get acceptTransactionNotificationUri => Uri(
+    scheme: scheme,
+    host: host,
+    path: '$api/accept-transaction',
+  );
+
+  Uri get declineTransactionNotificationUri => Uri(
+    scheme: scheme,
+    host: host,
+    path: '$api/decline-transaction',
+  );
+  
 
   ///<------------------------------- Notification api ends here -----------------------------------
   ///
   ///<------------------------------- Transaction api starts here -----------------------------------
   ///
   ///
-  Uri get fetchAllUserTransactionUri =>
-      Uri(scheme: scheme, host: host, path: '$api/transactions/get-transaction');
+
+
+  Uri fetchAllUserTransactionUri({required String page, required String limit}) => Uri(
+      scheme: scheme,
+      host: host,
+      path: '$api/transactions/get-transaction',
+    queryParameters: {
+        "page":page,
+        "limit":limit
+    }
+  );
+
 
   Uri get createTransactionUri =>
       Uri(scheme: scheme, host: host, path: '$api/transactions/create-transaction');
@@ -195,7 +291,6 @@ class ApiConstants {
 
   Uri get completeTransactionUri =>
       Uri(scheme: scheme, host: host, path: '$api/transactions/confirm');
-
 
 
   Uri get joinTransactionUri => Uri(scheme: scheme, host: host, path: '$api/transactions/join-transaction');
@@ -218,6 +313,88 @@ class ApiConstants {
       scheme: scheme,
       host: host,
       path: '$api/transactions/update-payment-details/$transactionId');
+
+
+  Uri get updatePaymentStatusUri => Uri(
+    scheme: scheme,
+    host: host,
+    path: '$api/transactions/update-payment-status',
+  );
+
+  Uri get createChatroomUri => Uri(
+    scheme: scheme,
+    host: host,
+    path: '$api/transactions/create-chatroom',
+  );
+
+  Uri fetchTransactionByIdUri({required String id}) => Uri(
+    scheme: scheme,
+    host: host,
+    path: '$api/transactions/$id',
+  );
+
+  Uri get submitWaybillUri => Uri(
+    scheme: scheme,
+    host: host,
+    path: '$api/transactions/submit-waybill',
+  );
+
+  Uri fetchWaybillDetailsUri({required String transactionId}) => Uri(
+    scheme: scheme,
+    host: host,
+    path: '$api/transactions/waybill-details/$transactionId',
+  );
+
+  Uri fetchChatroomByIdUri({required String chatroomId}) => Uri(
+    scheme: scheme,
+    host: host,
+    path: '$api/transactions/chatroom/$chatroomId',
+  );
+
+  Uri get confirmTransactionUri => Uri(
+    scheme: scheme,
+    host: host,
+    path: '$api/transactions/confirm',
+  );
+
+  Uri get getBanksUri => Uri(
+    scheme: scheme,
+    host: host,
+    path: '$api/transactions/banks',
+  );
+
+  Uri get fundTransactionUri => Uri(
+    scheme: scheme,
+    host: host,
+    path: '$api/transactions/fund-transaction',
+  );
+
+  Uri updatePaymentDetailsUri({required String transactionId}) => Uri(
+    scheme: scheme,
+    host: host,
+    path: '$api/transactions/update-payment-details/$transactionId',
+  );
+
+
+  Uri get submitKycUri => Uri(
+    scheme: scheme,
+    host: host,
+    path: '$api/kyc/submit-kyc',
+  );
+
+  Uri get kycDetailsUri => Uri(
+    scheme: scheme,
+    host: host,
+    path: '$api/kyc/kyc-details',
+  );
+
+  Uri get uploadKycDocumentUri => Uri(
+    scheme: scheme,
+    host: host,
+    path: '$api/kyc/upload',
+  );
+
+
 
 
   ///<------------------------------- Http and Api Headers Begin Here ----------------------------------->

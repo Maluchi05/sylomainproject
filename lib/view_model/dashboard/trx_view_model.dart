@@ -24,41 +24,157 @@ class TrxViewModel extends ChangeNotifier {
   bool isLoadingConfirmTransaction = false;
   bool isLoadingWeighBillTransaction = false;
   bool isLoadingTransactionUpdate = false;
-  bool isLoadingTransactionUpdat = false;
   //bool isCreatingTransaction = false;
 
-  String transactionPageKey = '';
+  int transactionPageKey = 1;
   TransactionHistoryResponse? transactionListModel;
   List<Transaction> transactionList = [];
 
   final transactionService = TransactionBackend();
 
-  Future<List<Transaction?>> fetchTransactions(BuildContext context, {
-    String? status
-  }) async {
+  bool _canLoadMoreTransactions = false;
+  bool get canLoadMoreTransactions => _canLoadMoreTransactions;
+
+  ///A private method to set the status of the boolean value
+  ///canLoadMoreTransactions to true or false. , telling the system to
+  ///paginate
+  void _setCanLoadMoreTransactions({required bool status}) {
+    _canLoadMoreTransactions = status;
+    status ? transactionPageKey++ : null;
+    notifyListeners();
+  }
+
+
+  
+  
+  //
+  // Future<List<Transaction?>> fetchTransactions(BuildContext context, {
+  //   String? status
+  // }) async {
+  //   isLoadingTransactions = true;
+  //   notifyListeners();
+  //   try {
+  //     await transactionService.fetchAllUserTransaction().then((value) async {
+  //       if (value != null) {
+  //         final decodedResponse = jsonDecode(value.toString());
+  //         //final decodedResponse = value;
+  //
+  //         if (decodedResponse['success'].toString() == 'true') {
+  //
+  //           //logger.w(decodedResponse);
+  //
+  //
+  //           transactionListModel = TransactionHistoryResponse.fromJson(decodedResponse);
+  //           transactionList = transactionListModel?.data ?? [];
+  //           logger.w(transactionList);
+  //           transactionPageKey = transactionListModel?.pagination?.page?.toString() ?? '';
+  //           notifyListeners();
+  //         }
+  //       }
+  //       notifyListeners();
+  //     }).whenComplete(() {
+  //       isLoadingTransactions = false;
+  //       notifyListeners();
+  //     });
+  //   } catch (e, s) {
+  //     // showToast(
+  //     //   msg: TTexts.somethingWentWrong,
+  //     //   isError: true,
+  //     // );
+  //     logger
+  //       ..i(TTexts.checkErrorLogs)
+  //       ..e(s);
+  //   }
+  //   return transactionList;
+  // }
+
+
+  Future<List<Transaction?>> fetchTransactions(BuildContext context, {required String status,  String? searchString = '', }) async {
     isLoadingTransactions = true;
     notifyListeners();
     try {
-      await transactionService.fetchAllUserTransaction().then((value) async {
+
+      await transactionService.fetchAllUserTransaction( page: transactionPageKey.toString()).then((value) async {
         if (value != null) {
           final decodedResponse = jsonDecode(value.toString());
-          //final decodedResponse = value;
 
+          // logger.w(decodedResponse['success'].toString() == 'true');
           if (decodedResponse['success'].toString() == 'true') {
 
-            //logger.w(decodedResponse);
-
-
             transactionListModel = TransactionHistoryResponse.fromJson(decodedResponse);
-            transactionList = transactionListModel?.data ?? [];
-            logger.w(transactionList);
-            transactionPageKey = transactionListModel?.pagination?.page?.toString() ?? '';
+            List<Transaction> filteredTrx =  transactionListModel?.data?.where((e) => e.status?.toLowerCase() == status.toLowerCase()).toList() ?? [];
+
+            logger.w("status: $status" );
+            logger.w(filteredTrx );
+            if(status.toLowerCase() == "all"){
+              transactionList.addAll( transactionListModel?.data ?? []);
+              notifyListeners();
+            } else{
+             // transactionList.addAll( filteredTrx);
+              transactionList = filteredTrx;
+              notifyListeners();
+            }
+
+            transactionPageKey = transactionListModel?.pagination?.page?.toInt() ?? 1;
             notifyListeners();
-          }
+
+            _setCanLoadMoreTransactions(status: transactionPageKey != 1 );
+
+            if(transactionList.length <20  && canLoadMoreTransactions ){
+              fetchMoreTransactions(context, status: status, searchString: searchString);
+            }
+
+          } 
+
         }
         notifyListeners();
       }).whenComplete(() {
         isLoadingTransactions = false;
+        notifyListeners();
+      });
+    } catch (e, s) {
+      // showToast(
+      //   msg: TTexts.somethingWentWrong,
+      //   isError: true,
+      // );
+      logger
+        ..i(TTexts.checkErrorLogs)
+        ..e(s);
+    }
+    return transactionList;
+  }
+
+
+  Future<List<Transaction?>> fetchMoreTransactions(BuildContext context, {required String status,  String? searchString = ''}) async {
+    try {
+      await transactionService.fetchAllUserTransaction( page: transactionPageKey.toString()).then((value) async {
+        if (value != null) {
+          final decodedResponse = jsonDecode(value.toString());
+
+          if (decodedResponse['success'].toString() == 'true') {
+
+            transactionListModel = TransactionHistoryResponse.fromJson(decodedResponse['data']);
+            List<Transaction> filteredTrx =  transactionListModel?.data?.where((e) => e.status!.toLowerCase() == status.toLowerCase()).toList() ?? [];
+            logger.w(status);
+            if(status.toLowerCase() == "all"){
+              transactionList.addAll( transactionListModel?.data ?? []);
+            } else{
+              transactionList.addAll( filteredTrx);
+            }
+            transactionPageKey = transactionListModel?.pagination?.page?.toInt() ?? 1;
+            notifyListeners();
+
+            _setCanLoadMoreTransactions(status: transactionPageKey != 1);
+
+            if(transactionList.length <20  && canLoadMoreTransactions ){
+              fetchMoreTransactions(context, searchString: searchString, status: status);
+            }
+
+
+          }
+        }
+        notifyListeners();
+      }).whenComplete(() {
         notifyListeners();
       });
     } catch (e, s) {

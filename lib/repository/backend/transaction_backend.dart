@@ -52,8 +52,8 @@ class TransactionBackend extends ApiService {
     );
   }
 
-  Future<dynamic> fetchAllUserTransaction() async {
-    return getMth(fetchAllUserTransactionUri, headers: apiHeaderWithToken());
+  Future<dynamic> fetchAllUserTransaction(  { String? page = "1",  String? limit = '10'}) async {
+    return getMth(fetchAllUserTransactionUri(page: page!, limit: limit! ), headers: apiHeaderWithToken());
   }
 
   Future<dynamic> cancelTransaction(

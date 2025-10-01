@@ -43,7 +43,9 @@ enum VerificationStatus {
 
 enum EmptyStateType {
   transactions,
+  walletHistory,
   unverified,
+  notification,
 }
 
 
